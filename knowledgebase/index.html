@@ -421,10 +421,11 @@
             },
             {
                 title: "View the full:",
-                // Point 5 (index 5) asks for an email. The document URL is
-                // deliberately NOT in this file — the server returns it only
-                // to an ask-nicely submission (see /api/waitlist), and that
-                // device keeps it in localStorage. View-source reveals nothing.
+                // Point 5 (index 5) asks for an email, and the document link
+                // is emailed (see /api/waitlist, /api/doc). Its URL is
+                // deliberately NOT in this file. Devices that unlocked it
+                // between 2026-10-13 and 2026-11-28, when it opened on
+                // screen, still hold it in localStorage.
                 subtitle: null,
             },
         ];
@@ -563,14 +564,10 @@
                     return;
                 }
 
-                // Open the tab NOW, inside the click. A window.open after the
-                // fetch resolves is no longer a user gesture and popup
-                // blockers (Safari especially) swallow it. Pointed at the
-                // document once the server answers; closed if it refuses.
-                const tab = window.open('', '_blank');
-
+                // The document arrives ONLY by email — nothing opens here —
+                // so only a real address gets it.
                 busy = true;
-                msg.textContent = 'Opening…';
+                msg.textContent = 'Sending…';
                 try {
                     const res = await fetch('/api/waitlist', {
                         method: 'POST',
@@ -582,33 +579,22 @@
                         }),
                     });
                     const data = await res.json();
-                    if (data.ok && data.url) {
-                        localStorage.setItem(DOC_KEY, data.url);
+                    if (data.ok) {
                         if (window.easTrack) window.easTrack('gate_ask');
-                        updateSelection(5);   // point 5 becomes a plain link on this device
                         emailIn.value = '';
-                        msg.textContent = 'Thank you ✓';
-                        if (tab) {
-                            tab.opener = null;
-                            tab.location.href = data.url;
-                        } else {
-                            // Blocked anyway: hand them the link instead.
-                            msg.innerHTML = `Thank you ✓ <a class="hyperlink" target="_blank" rel="noopener" href="${data.url}">Open the design</a>`;
-                            busy = false;
-                            return;
-                        }
-                        setTimeout(() => { busy = false; close(); }, 800);
+                        msg.textContent = 'Document link sent.';
+                        setTimeout(() => { busy = false; close(); }, 2600);
                         return;
                     }
-                    tab?.close();
                     msg.textContent = data.error === 'invalid'
                         ? 'Please enter a valid email address.'
                         : data.error === 'turnstile'
                             ? 'Verification failed — please try again.'
-                            : 'Something went wrong — please try again later.';
+                            : data.error === 'email'
+                                ? 'Couldn’t send the email — please try again later.'
+                                : 'Something went wrong — please try again later.';
                     if (window.turnstile && tsWidget !== null) window.turnstile.reset(tsWidget);
                 } catch {
-                    tab?.close();
                     msg.textContent = 'Something went wrong — please try again later.';
                 }
                 busy = false;

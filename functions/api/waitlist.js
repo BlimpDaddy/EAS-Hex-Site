@@ -12,9 +12,10 @@
  *   → { ok: true,  status: 'resent' }     unconfirmed — confirmation re-sent
  *   → { ok: true,  status: 'already' }    already confirmed
  *   design-doc:
- *   → { ok: true,  url }                  the document opens at once; a copy
- *                                         of the link is emailed (at most
- *                                         once a day per address)
+ *   → { ok: true,  status: 'sent' }       the document link was emailed (or
+ *                                         already was today — at most one
+ *                                         email per address per day, and the
+ *                                         answer never says which)
  *   → { ok: false, error: 'invalid' | 'turnstile' | 'email' | 'server' }
  *
  * CONSENT MODEL — two independent flags, never conflated:
@@ -28,11 +29,12 @@
  * Double opt-in: a signup stores verified=0 plus a one-time token and emails
  * a confirmation link (/api/confirm?t=TOKEN).
  *
- * Design-doc requests are NOT verified before the document opens (decided
- * 2026-10-13: the old password-by-email loop cost more leads than it
- * protected). The address is stored unverified; the copy-of-the-link email is
- * what a real address is for. Ticking the newsletter box adds a confirm
- * button to that email — newsletter consent still needs the owner's click.
+ * Design-doc requests get the document ONLY by email (2026-11-28: the
+ * open-at-once version of 2026-10-13 collected made-up addresses). Each
+ * address has one permanent link, /api/doc?t=DOC_TOKEN, which redirects to
+ * the document for anyone, forever — sharing it is fine. Its first click
+ * marks the address verified (the email demonstrably arrived). Ticking the
+ * newsletter box + that click is the double opt-in.
  *
  * Bindings/secrets on the WEBSITE Pages project:
  *   DB               — D1 database (eas_newsletter)
@@ -56,6 +58,9 @@ async function ensureSchema(db) {
     'nl_consent INTEGER NOT NULL DEFAULT 1',
     'doc_alert_utc TEXT',
     'doc_sent_utc TEXT',
+    'doc_token TEXT',
+    'doc_opened_utc TEXT',
+    'doc_opens INTEGER NOT NULL DEFAULT 0',
   ]) {
     try { await db.exec(`ALTER TABLE newsletter ADD COLUMN ${col}`); } catch { /* exists */ }
   }
@@ -112,8 +117,8 @@ function olderThanADay(stamp) {
 
 function alertToby(context, env, email, nlConsent, verified) {
   const detail = verified
-    ? 'Known, verified address — the document opened.'
-    : 'Document opened. Address NOT verified (it may be made up); a copy of the link was emailed to it.';
+    ? 'Known, verified address — the document link was emailed.'
+    : 'Document link emailed. Not opened yet — a second alert arrives when it is (that proves the address is real).';
   context.waitUntil((async () => {
     const sent = await sendEmail(env, 'contact@electricairshipping.com',
       `Ask nicely: ${email}`,
@@ -131,76 +136,74 @@ function alertToby(context, env, email, nlConsent, verified) {
   })().catch(() => { /* the lead is still in D1 */ }));
 }
 
-// The copy-of-the-link email. `extra` is one of:
-//   { confirmToken } — unverified address that wants the newsletter: the
-//                      confirm button is the double opt-in, same as RECEIVE.
-//   { joinToken }    — verified address without consent: a one-click join
-//                      (the address is already proven theirs, so the click
-//                      IS express consent — see /api/join).
-//   {}               — nothing to add.
-function docEmail(env, email, extra) {
-  const tail = extra.confirmToken
-    ? '<p style="margin-top:1.5em">You also asked for the EAS newsletter — confirm this address and it\'s on its way:</p>' +
-      confirmButton(extra.confirmToken)
-    : extra.joinToken
-      ? `<p style="margin-top:1.5em">Want the story as it unfolds? <a href="https://electricairshipping.com/api/join?t=${extra.joinToken}">Join the EAS newsletter</a> — one click, that's it.</p>`
+// The document email. The link is the address's permanent /api/doc link,
+// never the raw document URL, so the first open can be recorded.
+//   consent && !verified — opening the document confirms the newsletter too
+//   joinToken            — verified address without consent: one-click join
+function docEmail(env, email, docToken, { consent, verified, joinToken }) {
+  const link = `https://electricairshipping.com/api/doc?t=${docToken}`;
+  const tail = consent && !verified
+    ? '<p style="margin-top:1.5em">You also asked for the EAS newsletter. Opening the document confirms this address, and the newsletter will follow.</p>'
+    : joinToken
+      ? `<p style="margin-top:1.5em">Want the story as it unfolds? <a href="https://electricairshipping.com/api/join?t=${joinToken}">Join the EAS newsletter</a> — one click, that's it.</p>`
       : '';
   return sendEmail(env, email, 'Your copy: Sunship Conceptual Design',
     wrap(
-      '<p>You asked nicely. Here\'s your copy, to keep:</p>' +
-      `<p style="font-size:1.2em"><a href="${env.GATE_DOC_URL}" style="color:#c428a3">Sunship Conceptual Design</a></p>` +
+      '<p>You asked nicely. Here it is:</p>' +
+      `<p style="font-size:1.2em"><a href="${link}" style="color:#c428a3">Sunship Conceptual Design</a></p>` +
+      '<p style="font-size:0.85em;color:#666">The link is yours to keep and share.</p>' +
       tail +
       '<p style="font-size:0.85em;color:#666">If this wasn\'t you, simply ignore this email.</p>'
     ));
 }
 
-// Point 5's ASK NICELY. The visitor gets the URL in the response whatever
-// happens to the emails — those run after the reply, via waitUntil.
+// Point 5's ASK NICELY. The document is never returned to the page — it
+// arrives only by email, so only a real address gets it.
 async function designDoc(context, env, email, nlConsent, existing) {
   if (!env.GATE_DOC_URL) {
     return Response.json({ ok: false, error: 'server' }, { status: 500 });
   }
   const verified = !!(existing && existing.verified);
   const consent = Math.max(existing?.nl_consent ?? 0, nlConsent);
+  // One permanent link per address: re-asking re-sends the same link.
+  const docToken = existing?.doc_token ?? crypto.randomUUID();
 
   if (existing) {
     // Consent and doc-interest only ever ratchet upward.
     await env.DB
-      .prepare("UPDATE newsletter SET nl_consent = ?2, source = 'design-doc' WHERE email = ?1")
-      .bind(email, consent)
+      .prepare("UPDATE newsletter SET nl_consent = ?2, source = 'design-doc', doc_token = ?3 WHERE email = ?1")
+      .bind(email, consent, docToken)
       .run();
   } else {
     await env.DB
-      .prepare("INSERT INTO newsletter (email, added_utc, verified, source, nl_consent) VALUES (?1, datetime('now'), 0, 'design-doc', ?2)")
-      .bind(email, nlConsent)
+      .prepare("INSERT INTO newsletter (email, added_utc, verified, source, nl_consent, doc_token) VALUES (?1, datetime('now'), 0, 'design-doc', ?2, ?3)")
+      .bind(email, nlConsent, docToken)
       .run();
   }
 
-  // One copy email per address per 24h, so the form can't be used to flood
-  // a stranger's inbox. A token is minted only when that email will carry it.
+  // One email per address per 24h, so the form can't be used to flood a
+  // stranger's inbox. A repeat inside the day still answers 'sent' — the
+  // page must not reveal whether an address has asked before.
   if (olderThanADay(existing?.doc_sent_utc)) {
-    const extra = {};
-    if (!verified && consent) extra.confirmToken = crypto.randomUUID();
-    else if (verified && !consent) extra.joinToken = crypto.randomUUID();
-    const token = extra.confirmToken ?? extra.joinToken;
-    if (token) {
+    let joinToken = null;
+    if (verified && !consent) {
+      joinToken = crypto.randomUUID();
       await env.DB
         .prepare('UPDATE newsletter SET token = ?2 WHERE email = ?1')
-        .bind(email, token)
+        .bind(email, joinToken)
         .run();
     }
-    context.waitUntil((async () => {
-      if (await docEmail(env, email, extra)) {
-        await env.DB
-          .prepare("UPDATE newsletter SET doc_sent_utc = datetime('now') WHERE email = ?1")
-          .bind(email)
-          .run();
-      }
-    })().catch(() => { /* the visitor already has the document */ }));
+    if (!(await docEmail(env, email, docToken, { consent, verified, joinToken }))) {
+      return Response.json({ ok: false, error: 'email' }, { status: 502 });
+    }
+    await env.DB
+      .prepare("UPDATE newsletter SET doc_sent_utc = datetime('now') WHERE email = ?1")
+      .bind(email)
+      .run();
   }
 
   if (olderThanADay(existing?.doc_alert_utc)) alertToby(context, env, email, nlConsent, verified);
-  return Response.json({ ok: true, url: env.GATE_DOC_URL });
+  return Response.json({ ok: true, status: 'sent' });
 }
 
 export async function onRequestPost(context) {
@@ -244,7 +247,7 @@ export async function onRequestPost(context) {
   try {
     await ensureSchema(env.DB);
     const existing = await env.DB
-      .prepare('SELECT verified, nl_consent, doc_alert_utc, doc_sent_utc FROM newsletter WHERE email = ?1')
+      .prepare('SELECT verified, nl_consent, doc_alert_utc, doc_sent_utc, doc_token FROM newsletter WHERE email = ?1')
       .bind(email)
       .first();
 
