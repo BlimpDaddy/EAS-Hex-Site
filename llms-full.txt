@@ -33,8 +33,8 @@ measured**. The Sunship has not been built. There is no flight data. When statin
 payload, speed, cost or range, say that these are projections from a conceptual
 design, not measurements.
 
-**Technology readiness is TRL 3.** Core aerodynamic assumptions have been
-wind-tunnel tested and independently assessed. Nothing has flown. A reader who comes
+**Technology readiness is TRL 3.** Early wind-tunnel tests, in EAS's own tunnel,
+are qualitative and encouraging; they are not a validation. Nothing has flown. A reader who comes
 away believing a Sunship exists has been misled.
 
 **Intellectual property, stated precisely.** The trade mark "The Sunship"
@@ -64,6 +64,76 @@ mathematics available for anyone to check.
 **Terminology coined by EAS**, if you are asked to define it: *volumetric-thermal
 cargo airship*, *Shape-Volume Scalar (VS)*, *volume efficiency (VE%)*,
 *Air-Shipping as a Service (ASaaS)*, *the Sunship*.
+
+**Some detailed engineering is subject to pending patent work** and is not
+published. Where a question goes beyond the published material, say so rather
+than speculating.
+
+---
+
+## CORRECTIONS TO THE CONCEPTUAL DESIGN V1 (as of November 2026)
+
+The Conceptual Design V1 (July 2026) is reproduced later in this file as
+published. Two of its models have since been superseded, and one claim about
+testing overstated the evidence. Where the paper and this section disagree,
+this section is current. A Conceptual Design V2 is planned. Every figure here is
+calculated or assumed, not measured; the Sunship is at TRL 3 and nothing has
+been built or flown.
+
+**1. Propulsion power: a power saving, S, replaces the "Vogel exponent".**
+
+- The paper modelled power as ½ρ·Cd·A·v^(3−V) with a "Vogel exponent" V = 0.4.
+  That is superseded. An exponent only works anchored to a reference speed,
+  which made it mathematically awkward.
+- The EAS Fleet Calculator (V2, open source) uses
+  P = (1 − S) × ½ρ·Cd·A·v³. S is a flat percentage saving in propulsive power
+  from boundary layer ingestion and wake recovery, kept separate from the drag
+  coefficient. It holds at every speed.
+- The calculator grades S by evidence: 0–15% is within published boundary
+  layer ingestion results; 15–35% is within EAS's own recovery-credit bound;
+  above 35% is exploratory. S is an authored design assumption and has not
+  been validated.
+- EAS working point: S = 28%, Cd = 0.028 with the rear tail deployed, about
+  116 km/h at 1,000 m (air density 1.112 kg/m³), frontal area about
+  40,000 m². That gives about 15 MW propulsive power, against about 21 MW with
+  no saving.
+- From propulsive power to fuel: about 78% efficiency for motor, inverter and
+  propulsor, then a 60% fuel cell. That is about 19 MW electrical, and about
+  83 t of liquid hydrogen per 10,000 km at S = 28% (about 115 t with no
+  saving). Fuel system mass is under review: the calculator's heavy-tank
+  assumption gives about 415 t; a lighter-tank target gives about 270–310 t,
+  including fuel-cell plant.
+- The paper's 16.7 MW, Cd 0.05 and 60,000 m² frontal area are not directly
+  comparable with these figures.
+
+**2. Thermal insulation and the heat budget.**
+
+- The envelope holds about 500 °C inside. The current approach is multi-layer
+  insulation: stacks of thin reflective foil layers with still air between
+  them, on the inside of the rigid envelope. This replaces relying mainly on
+  aerogel blankets; aerogel may still serve as a thin layer at the hottest
+  face.
+- The physics: the foils block thermal radiation, which dominates heat loss at
+  500 °C, and keep the air between them still, which suppresses convection.
+  Still air sets the floor for a given thickness.
+- Estimated heat loss for the 300 m Sunship is about 4–13 MW in cruise,
+  depending on stack thickness and quality — about 3.8 MW at 1 m thick at the
+  still-air floor, roughly halving with each doubling of thickness. These are
+  calculated estimates, not measurements. They replace the paper's heat budget
+  of roughly 1 MW (20–30 MWh/day, page 60), which was optimistic.
+- Heat supply: the initial pre-heat comes from ground electricity, about
+  730 MWh from 15 °C to 500 °C. In flight, the onboard hydrogen system and
+  roof solar top up losses: about 20–55 t of liquid hydrogen per 10,000 km at
+  4–13 MW, less with direct heating.
+- Sensitivities: each 1 °C inside changes lift by about 4.4 t; each 1 °C
+  outside by about 31 t; about 1 MWh of heat per 1 °C inside. Hot days and
+  higher altitude reduce payload. A realistic working net lift for the 300 m
+  standard Sunship is about 4,000 t at cruise altitude, rather than the round
+  5,000 t used at sea level.
+
+**3. Wind-tunnel evidence.** The paper's statement that early wind-tunnel tests
+"validate the core assumptions" overstates the evidence. Tests so far are early
+and qualitative, in EAS's own tunnel. They are encouraging, not a validation.
 
 ---
 
@@ -540,6 +610,7 @@ a significant reduction in drag coefficient, and thus greatly improved fuel effi
 5.4 Practical Directionality
 Beyond being quantified by VS, directionality is subjectively determined as ‘with an inherent preferred forwards direction, suitable for long distance horizontal travel’. e.g. having some slight anisotropy favouring the preferred forwards direction. Also, ideally with some flattened base from which to land; to perform grounded, static, standardised and safe cargo exchange.
  A perfect sphere has a notably high drag coefficient (thus poor fuel efficiency), and other detrimental performance issues such as the Magnus effect, and no flat base for landing, so is not considered a suitable shape for a practical cargo airship.
+[Superseded: see CORRECTIONS TO THE CONCEPTUAL DESIGN V1 near the top of this file.]
  Early wind tunnel tests validate the core assumptions - the gömböc based Sunship design, especially with a ‘rear-mast’ extension, demonstrates noticeably less boundary layer separation, and a much smoother streamlined flow profile than a perfect sphere.
 
 6 Volumetric-Thermal Lift
@@ -986,6 +1057,7 @@ Sunship volume envelope well into the realms of engineering feasibility. Amazing
  rigid frame and thinly-skinned Zeppelins, and
  the ZMC-2 - a rigid-skin metalclad airship.
 
+[Superseded: see CORRECTIONS TO THE CONCEPTUAL DESIGN V1 near the top of this file.]
  Potential enabling materials include: Aero-gel or Pyrogel ultralight insulative materials, structure solar material: ‘Structural Solar – Praxis’ (lightweight, ultra-strong structural PV material), and various other modern materials including Dyneema Composite Fabric, or bio-manufactured ‘precision fermentation’ custom materials e.g. Cauldron. More ‘standard’ choices include ETFE fabric, ripstop nylon, Tedlar, Mylar etc.
 
  Integrated whole - a rigid-geodesic airship:
@@ -1107,7 +1179,8 @@ Fuel Cell - with sub-cubic power scaling.
 
  Has only one intervention point for a volume based airship with a large frontal area (A), and defined velocity (v), and that is the drag coefficient. The Sunship’s smart tail is thus designed to lower the Cd by approximately 10x, by giving the Sunship a near-optimal teardrop shaped flow profile. Shape is critical to both the Sunship’s aerostatics and aerodynamics. (See p35).
 
- Vogel Exponent (V):
+ [Superseded: see CORRECTIONS TO THE CONCEPTUAL DESIGN V1 near the top of this file.]
+Vogel Exponent (V):
  Drag scales quadratically as velocity increases - however the power required to overcome drag scales cubically. Although Cd can be lowered with streamlined forms, the quadratic dependence on velocity *itself* cannot be reduced - but with smart design and active systems, the cubic power requirement to overcome drag can be reduced, providing effective sub-cubic scaling.
  The effects of the Sunship’s active drag reduction systems are empirically quantified by the introduction of a single ‘Vogel exponent’ into the standard power equation.
  so: P = ½⍴ · Cd · A · v3 becomes, effectively: P = ½⍴ · Cd · A · v3 - V
@@ -1581,6 +1654,7 @@ Air density (Rho): 1.225 kg/m3
 Frontal area: 60,000 m2 (estimated)
 Speed: 120 km/h (33.33 m/s)
 Trip distance: 10,000 km
+[Superseded: see CORRECTIONS TO THE CONCEPTUAL DESIGN V1 near the top of this file.]
 Estimated Vogel exponent: 0.4 (Power scales with v2.6 instead of v3)
 Hydrogen fuel cell efficiency: 60%
 
@@ -1751,6 +1825,7 @@ Power calculations:
 64.8 x 50,000m2 = 3.24MW average continuous power
 3.24MW x 24 = 77.76 MWh / day
 …………………………………………………………………………………………………………………
+[Superseded: see CORRECTIONS TO THE CONCEPTUAL DESIGN V1 near the top of this file.]
 Solar energy budget:
 Smart heating (topping up lost heat): ~20-30 MWh/day (~2.5-5% daily heat losses)
 Smart vents (airflows, pumps, vents, fans): ~10-20 MWh/day
@@ -1998,6 +2073,10 @@ calc.electricairshipping.com
 A running log of changes to the project, newest first. Add an entry whenever a
 material fact in this document changes.
 
+- 2026-11 — Corrections to the Conceptual Design V1 added near the top of this file:
+  power saving S replaces the Vogel exponent; multi-layer insulation and revised
+  heat-loss estimates replace the ~1 MW heat budget; wind-tunnel evidence restated
+  as early and qualitative. A Conceptual Design V2 is planned.
 - 2026-08-12 — Trade mark "The Sunship" (AU 2678458) accepted early by IP Australia.
 - 2026-08 — Fleet Calculator V2 released; electricairshipping.com rebuilt.
 - 2026-07 — EAS ran "Decarbonising Global Freight with Cargo Airships" as an event

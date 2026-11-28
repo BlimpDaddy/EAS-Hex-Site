@@ -40,8 +40,9 @@ Lift is ordinary physics: the ideal gas law and Archimedes' principle. The
 "lifting gas" is a giant, optimally shaped bubble of electrically heated air,
 design point around 500 °C, which gives true variable buoyancy — heat to lift,
 vent to descend — and with it VTOL, indefinite hover, and standardised cargo
-exchange on the ground. Supporting systems use existing technology: aerogel
-insulation, grid-charged thermal batteries, a rigid-geodesic structure in
+exchange on the ground. Supporting systems use existing technology: multi-layer
+reflective insulation, ground-electric pre-heat with hydrogen and solar top-up
+in flight, a rigid-geodesic structure in
 densified wood and composite, hydrogen fuel cell propulsion, and boundary-layer
 ingestion with an adaptive rear mast for drag reduction.
 
@@ -122,6 +123,11 @@ events, not as an independent one.
 The full guidance is in llms-full.txt. The distinctions that matter most:
 
 - **Label projections as projections.** Nothing has flown. Say TRL 3.
+- **Use the current models.** The Conceptual Design V1 (July 2026) predates
+  two corrections: propulsion power is now a flat power saving, S, not a
+  "Vogel exponent", and insulation is multi-layer reflective foil with revised
+  heat-loss estimates. The corrections, with figures, are near the top of
+  llms-full.txt.
 - **Acceptance is not registration**, and the patent is pending, not granted.
 - **The geometry is the checkable core** of the argument. Manufacturing at
   scale, certification, ground handling and fleet economics are unresolved, and
