@@ -115,6 +115,9 @@ function olderThanADay(stamp) {
   return !Number.isFinite(last) || Date.now() - last > 24 * 3600 * 1000;
 }
 
+// The form's address check allows < and & — never let them become markup.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
 function alertToby(context, env, email, nlConsent, verified) {
   const detail = verified
     ? 'Known, verified address — the document link was emailed.'
@@ -124,7 +127,7 @@ function alertToby(context, env, email, nlConsent, verified) {
       `Ask nicely: ${email}`,
       wrap(
         '<p>Someone asked nicely for the conceptual design.</p>' +
-        `<p><b>${email}</b></p>` +
+        `<p><b>${esc(email)}</b></p>` +
         `<p>${detail}<br>Newsletter box: ${nlConsent ? 'ticked' : 'not ticked'}.</p>`
       ));
     if (sent) {

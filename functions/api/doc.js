@@ -21,6 +21,9 @@
 
 const KB = 'https://electricairshipping.com/knowledgebase/';
 
+// The form's address check allows < and & — never let them become markup.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
 async function alertOpened(env, email, consent) {
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -36,14 +39,15 @@ async function alertOpened(env, email, consent) {
         '<div style="font-family:Arial,sans-serif;max-width:34em;margin:0 auto;color:#222">' +
         '<h2 style="color:#c428a3">Electric Air Shipping</h2>' +
         '<p>The conceptual design link was opened for the first time.</p>' +
-        `<p><b>${email}</b></p>` +
+        `<p><b>${esc(email)}</b></p>` +
         `<p>The address is real: verified.<br>Newsletter: ${consent ? 'yes (ticked, now confirmed)' : 'not asked for'}.</p>` +
         '</div>',
     }),
   });
 }
 
-export async function onRequestGet({ request, env, waitUntil }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;   // waitUntil stays a method call on context
   const token = new URL(request.url).searchParams.get('t') ?? '';
   if (!env.GATE_DOC_URL || !/^[0-9a-f-]{36}$/.test(token)) {
     return Response.redirect(KB, 302);
@@ -58,7 +62,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   } catch { /* fall through: unknown */ }
   if (!row) return Response.redirect(KB, 302);
 
-  waitUntil((async () => {
+  context.waitUntil((async () => {
     await env.DB
       .prepare("UPDATE newsletter SET doc_opens = doc_opens + 1, doc_opened_utc = COALESCE(doc_opened_utc, datetime('now')), verified = 1, confirmed_utc = COALESCE(confirmed_utc, datetime('now')) WHERE doc_token = ?1")
       .bind(token)
