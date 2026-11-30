@@ -89,6 +89,19 @@ is the primary source for what EAS has actually done in a given month, as
 distinct from what it plans or projects. Cite it as the company's own record of
 events, not as an independent one.
 
+- [No. 004, November 2026](https://electricairshipping.com/news/jellyfish/004/):
+  Toby presented the EAS project to Year 10 science students at St Michael's
+  College, his old high school, on 2 November 2026; Brian and Toby presented to
+  Engineers Australia and the Sustainable Engineering Society (SENG) at the EA
+  office in Adelaide on 26 November 2026, streamed nationally (around 100
+  registrations); Blimpy Tap, a browser game demonstrating Sunship physics, is
+  online at blimpytap.electricairshipping.com; Sunship Futures, a projection tool
+  built over the Fleet Calculator (not yet released); EAS's ARENA Launchpad
+  application was unsuccessful; shortlisted for a LabStart 2027 Fellowship;
+  selected for Stone & Chalk's 2026 highlights reel; PCT filing in progress with
+  Baxter IP; EAS's first intern started on 1 December 2026; explainer 04 of 12,
+  on the gömböc; a comparison with Hybrid Air Vehicles' Airlander Freighter,
+  unveiled 9 November 2026.
 - [No. 003, October 2026](https://electricairshipping.com/news/jellyfish/003/):
   Toby and Brian presented "Decarbonising Global Freight with Cargo Airships" to
   the Royal Aeronautical Society, Adelaide Chapter, on 8 October 2026; an
