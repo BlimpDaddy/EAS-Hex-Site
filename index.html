@@ -348,28 +348,6 @@
             padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 6vw, 5rem) clamp(1.5rem, 4vh, 2.5rem);
         }
 
-        /* The box IS the button, as on the news page. */
-        .signup {
-            display: block;
-            text-align: center;
-            text-decoration: none;
-            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-            font-weight: 500;
-            letter-spacing: -0.02em;
-            color: var(--berry);
-            border: 1px solid var(--berry);
-            background: #151515;
-            padding: clamp(1.1rem, 2.5vw, 1.6rem);
-            margin-top: clamp(1.5rem, 4vh, 2.5rem);
-        }
-
-        .signup:hover,
-        .signup:focus-visible {
-            color: var(--bg);
-            background: var(--orange);
-            border-color: var(--orange);
-        }
-
         /* Pushed to the bottom of the last screen. */
         .foot {
             margin-top: auto;
@@ -417,12 +395,14 @@
             gap: 1.1rem;
         }
 
+        /* Berry like CONTACT / RECEIVE, and the same size as the NEWS label:
+           with the signup box gone it is this screen's one way onward. */
         .news-all {
             font-family: Genos, system-ui, sans-serif;
             text-transform: uppercase;
             letter-spacing: 0.16em;
-            font-size: 0.95rem;
-            color: var(--muted);
+            font-size: 1.15rem;
+            color: var(--berry);
             text-decoration: none;
         }
 
@@ -695,7 +675,7 @@
              merged newest first - so adding an entry to the news page is the
              only update this ever needs. Without script (or
              if the fetch fails) it is just the heading and the All news link. -->
-        <!-- News, signup and footer together fill exactly one screen below
+        <!-- News and footer together fill exactly one screen below
              the bar, so the page ends on a clean snap with nothing of the
              screen above showing. -->
         <div class="end snap">
@@ -705,9 +685,6 @@
                 <a class="news-all" href="/news/" data-track="news">All news &rarr;</a>
             </div>
             <ul class="rail" tabindex="0" aria-label="News, newest first" hidden></ul>
-
-            <!-- Same RECEIVE modal as the top bar: one signup path. -->
-            <a class="signup" href="#" data-nl-open data-track="receive">Get Jellyfish by email.</a>
         </section>
 
         <footer class="foot">
