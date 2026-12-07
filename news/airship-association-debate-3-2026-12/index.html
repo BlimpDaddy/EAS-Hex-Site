@@ -258,7 +258,29 @@
   /* The debate still opens the article, so it sits flush under the hero. */
   figure.img.debate-still{margin:0 0 30px}
 
+  /* ===== WARM PALETTE (2026-12) =====
+     Less pink overall: the pink fills become a warm sand, berry stays as the
+     accent (section numbers, links, Toby's label), and the page background
+     fades from warm off-white through a sand/orange tint to a light charcoal
+     as you scroll (script at the bottom sets --page). Colours from
+     EAS-PALETTE.md: orange #ff9900, charcoal #474747. */
+  :root{--berry-soft:#f6eadf; --line:#ddd4cb; --tint:rgba(255,255,255,.55); --page:#f5f2ef}
+  html,body{background:var(--page)}
+  .band.alt{background:none}
+  a.ts:hover,figure.q figcaption .ts:hover{background:var(--orange);color:#1b1b1f}
+  .ev-text{background:var(--berry-soft)}
+  .band.night{background:radial-gradient(120% 140% at 50% 0%,#3d2c1b 0%,#262422 45%,#1a1918 75%);color:#eee}
+  .band.night a,.band.night .cta a b,.band.night .now::before{color:#ffad33}
+  .band.night .now{background:#2e2b28;color:#f2ede7}
+  .band.night .cta a{background:#22201e;border-color:#3a3632}
+  .band.night .cta a:hover{border-color:var(--orange)}
+  .band.night a.ts,.band.night figure.q figcaption .ts{background:#3a2d20;color:#ffc266}
+  .sform b{color:#ffad33}
+  .sform .ve{background:#3a2d20;color:#ffc266}
+  .slots-foot a{color:#ffc266}
+
   @media print{
+    html,body{background:#fff!important}
     .topbar,.postlinks{display:none!important}
     #progress,.toc{display:none!important}
     .band{padding:28px 0}
@@ -785,6 +807,15 @@
 </script>
 <script>
 {const b=document.getElementById('progress');if(b){const u=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?h.scrollTop/m*100:0)+'%';};addEventListener('scroll',u,{passive:true});u();}}
+</script>
+<script>
+/* Background fade over the scroll: warm off-white -> sand/orange -> light charcoal. */
+{const stops=[[0,[245,242,239]],[.45,[239,228,216]],[.8,[226,220,214]],[1,[214,209,204]]];
+ const root=document.documentElement;let q=false;
+ const set=()=>{q=false;const m=root.scrollHeight-root.clientHeight;const p=m>0?Math.min(1,Math.max(0,root.scrollTop/m)):0;
+   let i=0;while(i<stops.length-2&&p>stops[i+1][0])i++;const [a,ca]=stops[i],[b,cb]=stops[i+1];const t=(p-a)/(b-a);
+   root.style.setProperty('--page','rgb('+ca.map((v,k)=>Math.round(v+(cb[k]-v)*t)).join(',')+')');};
+ addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(set);}},{passive:true});addEventListener('resize',set);set();}
 </script>
 <script src="../../assets/newsletter.js" defer></script>
 <script src="../../assets/menu.js" defer></script>
