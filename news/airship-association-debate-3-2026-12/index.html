@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<!-- Debate video: https://www.youtube.com/watch?v=kRbG7luzgDs (timestamps from its transcript) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airship Association Live Debate No. 3, Revisited | Electric Air Shipping</title>
+<meta name="description" content="What an international panel of airship experts revealed about the fundamentals of airship design, and how VS and VE turn those observations into numbers.">
+<meta property="og:title" content="Airship Association Live Debate No. 3, Revisited">
+<meta property="og:description" content="Or: How I Learned to Stop Worrying and Love the Ball">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Electric Air Shipping">
+<meta property="og:url" content="https://electricairshipping.com/news/airship-association-debate-3-2026-12/">
+<meta property="og:image" content="https://electricairshipping.com/news/airship-association-debate-3-2026-12/images/sunship-port-render.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://electricairshipping.com/news/airship-association-debate-3-2026-12/images/sunship-port-render.jpg">
+<link rel="canonical" href="https://electricairshipping.com/news/airship-association-debate-3-2026-12/">
+<link rel="shortcut icon" href="../../assets/favicon.ico" type="image/x-icon">
+<!-- Site chrome (top bar, menu, RECEIVE modal) and the local Geist font.
+     Loaded BEFORE the article's own <style>, so the article's :root tokens
+     (--muted etc.) win inside the page. site.css sets no body styles, and
+     ../_shared.css (the dark news layout) is deliberately NOT loaded here:
+     this article keeps its own light body. -->
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  :root{
+    --berry:#c428a3; --berry-soft:#fbe9f6; --ink:#1b1b1f; --muted:#5d5d66; --line:#e4e1e3;
+    --paper:#ffffff; --tint:#faf8f9; --bar:#b9b6bb;
+    --serif: Geist, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --sans: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --orange:#ff9900; --night:#111;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65}
+  a{color:var(--berry)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  .wide{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* Hero */
+  header.hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:flex-end;
+    background:#2a2027 url(images/sunship-port-render-hero.jpg) center bottom/cover no-repeat}
+  header.hero .wrap{position:relative;padding-top:120px;padding-bottom:46px}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin:0 0 14px}
+  h1{font-family:var(--sans);font-weight:700;font-size:clamp(34px,5.6vw,56px);line-height:1.08;margin:0 0 16px;letter-spacing:-.01em}
+  .dek{font-size:clamp(18px,2.2vw,22px);line-height:1.45;margin:0 0 22px;max-width:640px;opacity:.95}
+  .byline{font-size:14px;opacity:.85;margin:0}
+
+  main{padding:0}
+  h2{font-family:var(--sans);font-weight:700;font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 22px;letter-spacing:-.02em;display:flex;align-items:center;gap:14px}
+  h2 .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--berry);color:#fff;font-size:20px;margin:0;box-shadow:0 6px 16px -6px rgba(196,40,163,.6)}
+  h3{font-size:18px;margin:34px 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  p{margin:0 0 18px}
+  ul{margin:0 0 18px;padding-left:22px}
+  li{margin:0 0 6px}
+  .small{font-size:15px;color:var(--muted)}
+
+  /* Standfirst */
+  .standfirst{position:relative;margin:10px 0 34px;padding:26px 0 26px 58px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px;line-height:1.45}
+  .standfirst::before{content:"\201C";position:absolute;left:0;top:6px;font-size:84px;line-height:1;color:var(--berry);font-family:var(--serif)}
+  .standfirst p{margin:0}
+  a.ts{text-decoration:none;font-size:12.5px;background:var(--berry-soft);color:var(--berry);padding:1px 7px;border-radius:20px;white-space:nowrap}
+  a.ts:hover{background:var(--berry);color:#fff}
+
+  .bigline{font-family:var(--serif);font-size:clamp(24px,3.4vw,30px);line-height:1.3;margin:46px 0 30px;padding-top:26px;border-top:1px solid var(--line)}
+  figure.q.gptq{border-left-color:#a9a6ab}
+  figure.q.gptq figcaption{font-style:italic}
+
+  /* Bands */
+  .band{padding:64px 0}
+  .band.alt{background:linear-gradient(180deg,#fff 0%,#fbf2f8 18%,#f8f1f6 82%,#fff 100%)}
+  .band.intro{padding-top:44px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0}
+  .toc a{text-decoration:none;color:var(--ink);font-size:14px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px 6px 6px;display:inline-flex;align-items:center;gap:8px}
+  .toc a span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--berry);color:#fff;font-size:12px;font-weight:700}
+  .toc a:hover{border-color:var(--berry)}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--berry),var(--orange));z-index:30}
+  .hero-logo{position:absolute;top:22px;left:max(22px,calc(50% - 360px));width:170px;opacity:.95}
+  .band.night{background:radial-gradient(120% 140% at 50% 0%,#2a1726 0%,#111 60%);color:#eee}
+  .band.night a{color:#ff7ad9}
+  .band.night .cta a{background:#1b1a1d;border-color:#333;color:#eee}
+  .band.night .cta a:hover{border-color:var(--berry)}
+  .band.night .cta a b{color:#ff7ad9}
+  .band.night footer.sources{color:#aaa;border-top-color:#333}
+  .band.night .now{background:#2a1726;color:#f3e9f0}
+  .band.night .now::before{color:#ff7ad9}
+  .band.night figure.q.toby{border-right-color:#eee}
+  .band.night figure.q figcaption{color:#aaa}
+  .night-logo{display:block;width:200px;margin:40px auto 0;opacity:.9}
+  figure.img img{box-shadow:0 14px 34px -18px rgba(30,10,25,.45)}
+
+  /* Panel box */
+  .panel{border:1px solid var(--line);border-radius:10px;background:var(--tint);padding:20px 22px;margin:8px 0 26px;font-size:16px}
+  .panel h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .panel ul{list-style:none;padding:0;margin:0}
+  .panel li{padding:6px 0;border-top:1px solid var(--line)}
+  .panel li:first-child{border-top:0}
+  .panel b{font-weight:600}
+
+  /* Quotes */
+  figure.q{margin:26px 0;padding:4px 0 4px 22px;border-left:3px solid var(--berry)}
+  figure.q blockquote{margin:0;font-family:var(--sans);font-weight:350;font-size:21px;line-height:1.5;letter-spacing:-.005em}
+  figure.q figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+  figure.q figcaption .ts{font-variant-numeric:tabular-nums;background:var(--berry-soft);color:var(--berry);padding:1px 7px;border-radius:20px;margin-left:6px;font-size:12.5px}
+  figure.q .resp{display:inline-block;margin-top:10px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+  figure.q .resp b{color:var(--berry);font-weight:600;margin-right:4px}
+  figure.q.toby blockquote{font-style:italic}
+
+  /* Images */
+  figure.img{margin:30px 0}
+  figure.img img{width:100%;height:auto;display:block;border-radius:8px}
+  figure.img figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 26px}
+  .pair figure{margin:0}
+  .pair img{background:#0b0b0b}
+  figure.chain{border:1px solid var(--line);border-radius:10px;padding:14px 10px 8px;background:#fff}
+  .ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;color:var(--muted);background:var(--tint)}
+
+  /* Equations */
+  .eq{display:block;text-align:center;font-family:var(--serif);font-size:28px;margin:22px 0 18px;padding:22px 10px;background:var(--tint);border-radius:10px;flex-wrap:wrap}
+  .eq i{font-style:italic}
+  .frac{display:inline-flex;margin:0 6px;flex-direction:column;align-items:center;vertical-align:middle;font-size:22px}
+  .frac span:first-child{border-bottom:1.5px solid var(--ink);padding:0 6px 2px}
+  .frac span:last-child{padding:2px 6px 0}
+  sub{font-size:.6em}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 22px}
+  th{text-align:left;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+  td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+  td.n, th.n{text-align:right;font-variant-numeric:tabular-nums}
+  td .ts{font-size:12.5px;color:var(--muted);display:block}
+  .tablewrap{overflow-x:auto}
+
+  .elev{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 6px}
+  .elev figure.ev{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px 8px 4px;background:#fff}
+  .elev figure.ev figcaption{font-size:13px;color:var(--muted);padding:2px 4px 4px}
+  .ev-text{display:flex;align-items:center;padding:18px 20px;border-radius:10px;background:var(--berry-soft)}
+  .ev-text p{margin:0;font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--ink)}
+  .elev-key{margin-bottom:22px}
+  @media (max-width:640px){.elev{grid-template-columns:1fr}}
+  /* VS slot machine */
+  .slots{background:#1d1b20;border-radius:18px;padding:16px 16px 14px;margin:26px 0;color:#fff;box-shadow:inset 0 0 0 3px #c428a3}
+  .slots-head,.slots-nums{display:grid;grid-template-columns:repeat(3,1fr) 44px;gap:10px;text-align:center}
+  .slots-head span{font-size:12.5px;color:#cfc9d2;line-height:1.35}
+  .slots-head b{color:#fff;font-weight:600;font-size:14px}
+  .slots-reels{display:grid;grid-template-columns:repeat(3,1fr) 44px;gap:10px;margin:10px 0 8px;align-items:center}
+  .reel{background:#fff;border-radius:10px;height:var(--cell,150px);overflow:hidden;position:relative;box-shadow:inset 0 10px 14px -8px rgba(0,0,0,.45),inset 0 -10px 14px -8px rgba(0,0,0,.45)}
+  .strip{will-change:transform}
+  .cell{height:var(--cell,150px);display:flex;align-items:center;justify-content:center}
+  .cell svg{width:94%;height:94%}
+  .lever{height:var(--cell,150px);border:0;background:none;cursor:pointer;position:relative;padding:0}
+  .lever span{position:absolute;left:50%;top:10px;bottom:10px;width:6px;margin-left:-3px;background:#cfc9d2;border-radius:3px}
+  .lever span::before{content:"";position:absolute;top:-8px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#c428a3;transition:top .28s cubic-bezier(.5,0,.3,1)}
+  .lever.pull span::before{top:calc(100% - 14px);transition-duration:.18s}
+  .lever:focus-visible{outline:2px solid #c428a3;outline-offset:2px;border-radius:6px}
+  .slots-nums .rv{font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;color:#fff;line-height:1.3}
+  .slots-nums .fl{display:block;font-size:12.5px;font-weight:500;color:#cfc9d2;margin-bottom:1px}
+  .slots-ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+  .slots-ctl button{min-width:44px;height:40px;border-radius:20px;border:1px solid #4a4450;background:#2a262d;color:#fff;font-size:18px;cursor:pointer;padding:0 14px}
+  .slots-ctl button:hover{border-color:#c428a3}
+  .slots-ctl button:focus-visible{outline:2px solid #c428a3;outline-offset:2px}
+  .slots-ctl .sc-play{min-width:56px;font-size:13px;letter-spacing:.04em}
+  .sc-count{font-size:12.5px;color:#a9a3ad;font-variant-numeric:tabular-nums;min-width:46px}
+  .slots-out{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border-top:1px solid #3a363e;margin-top:10px;padding-top:12px}
+  .sname{font-family:var(--serif);font-size:19px;color:#cfc9d2}
+  .sform{font-variant-numeric:tabular-nums;font-size:clamp(20px,3.2vw,26px);color:#fff;font-weight:600}
+  .sform b{color:#ff7ad9;font-size:1.35em}
+  .sform .tag{font-size:14px;font-weight:500;color:#cfc9d2;margin-left:6px}
+  .sform .ve{white-space:nowrap;margin-left:12px;padding:2px 10px;border-radius:20px;background:#3a2236;color:#ffb3ec;font-size:14px;font-weight:500;vertical-align:middle}
+  .slots-foot{font-size:12.5px;color:#a9a3ad;margin-top:8px}
+  .slots-foot a{color:#ffb3ec}
+  @media (max-width:640px){.slots{--cell:92px;padding:12px}.slots-nums .fl{font-size:10.5px}.slots-head span{font-size:11px}.slots-head b{font-size:12px}.slots-nums .rv{font-size:16px}}
+  /* Spinning wireframes (calculator style) */
+  .spin{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#0a0a0b;border-radius:12px;padding:10px;margin:24px 0}
+  .spin figure{margin:0}
+  .spin canvas{display:block;width:100%;aspect-ratio:1/1}
+  .spin figcaption{text-align:center;color:#cfc9d2;font-size:14px;padding:2px 0 8px;line-height:1.4}
+  .spin figcaption b{display:inline-block;margin-top:2px;font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+  /* Bars */
+  .bars{margin:18px 0 10px}
+  .bar{margin:0 0 16px}
+  .bar .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;margin-bottom:5px}
+  .bar .lab b{font-weight:600}
+  .bar .lab span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+  .bar .lab span strong{color:var(--ink);font-size:17px;margin-left:10px}
+  .bar .track{height:22px;background:#efedef;border-radius:4px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--bar);border-radius:4px}
+  .bar.hl .fill{background:var(--berry)}
+  .bar.hl .lab b{color:var(--berry)}
+
+  /* Volume compare */
+  .vol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .vol .card{border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+  .vol .card.hl{border-color:var(--berry);background:var(--berry-soft)}
+  .vol .big{font-family:var(--serif);font-size:34px;line-height:1.1;margin:6px 0}
+  .vol .card.hl .big{color:var(--berry)}
+  .vol .lbl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* Flow */
+  .flow{border:1px solid var(--line);border-radius:12px;padding:26px 20px;margin:24px 0;text-align:center;background:var(--tint)}
+  .flow .step{font-weight:600;font-size:18px}
+  .flow .sub{font-size:14.5px;color:var(--muted)}
+  .flow .arr{color:var(--berry);font-size:20px;line-height:1;margin:8px 0}
+  .flow .step.last{color:var(--berry)}
+  .flow .step{color:var(--berry)}
+  .kw{color:var(--berry);font-weight:700;font-style:normal}
+
+  /* Voices: panellist quotes (left), Toby in the debate (right, quote), Toby now (right, bubble), context notes (muted) */
+  .now{margin:24px 0 24px 14%;padding:14px 18px 15px;background:var(--berry-soft);border-radius:16px 16px 4px 16px;font-size:17px;line-height:1.6}
+  .now{font-style:italic}
+  .now b{font-style:italic}
+  .now::before{content:"🧠 🕒  Toby, after the debate";display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--berry);margin-bottom:4px;letter-spacing:.01em}
+  .sectdek{font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--muted);margin:-6px 0 22px}
+  figure.q.toby{margin-left:14%;border-left:0;border-right:3px solid var(--ink);padding:4px 22px 4px 0}
+  .note{color:var(--muted);font-size:16px;border-left:2px solid var(--line);padding-left:16px}
+  ul.note{padding-left:34px}
+  .cta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+  .cta a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .cta a:hover{border-color:var(--berry)}
+  .cta a b{display:block;color:var(--berry);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .cta a span{font-size:15px}
+  footer.sources{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:56px;padding-top:18px}
+  footer.sources ol{padding-left:20px}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    .pair,.vol,.cta{grid-template-columns:1fr}
+    h2{font-size:26px}
+    figure.q blockquote{font-size:19px}
+    .now,figure.q.toby{margin-left:6%}
+  }
+
+  /* ===== REVIEW MODE (remove class="review" from <body> to publish) ===== */
+  .reviewbar{display:none}
+  body.review .reviewbar{display:block;position:sticky;top:0;z-index:20;background:#1d1d22;color:#fff;font-size:13.5px;padding:9px 16px;line-height:1.4}
+  body.review .reviewbar span{display:inline-block;margin-right:14px}
+  body.review .reviewbar i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  body.review [data-src]{position:relative;outline-offset:3px}
+  body.review [data-src="toby"]{box-shadow:-8px 0 0 -4px #2e9d5b}
+  body.review [data-src="gpt"]{box-shadow:-8px 0 0 -4px #e0a21b}
+  body.review [data-src="claude"]{box-shadow:-8px 0 0 -4px #d6453d}
+  body.review header.hero [data-flag]::after{color:#ffb4ac}
+  body.review [data-flag]::after{content:"⚑ " attr(data-flag);display:block;font:600 12.5px/1.4 var(--sans);color:#b23a2f;margin-top:4px}
+
+  /* ===== SITE CHROME (EAS-Hex-Site) =====
+     The fixed top bar (assets/site.css) sits over the hero, so the hero's own
+     logo and text start below it. */
+  .hero-logo{top:calc(var(--bar-h,3.25rem) + 22px)}
+  header.hero .wrap{padding-top:calc(var(--bar-h,3.25rem) + 120px)}
+  .postlinks{margin:18px 0 0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  .postlinks a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:1px}
+  .postlinks a:hover,.postlinks a:focus-visible{color:var(--orange);border-color:var(--orange)}
+  .postlinks span{opacity:.6;margin:0 10px}
+
+  @media print{
+    .topbar,.postlinks{display:none!important}
+    #progress,.toc{display:none!important}
+    .band{padding:28px 0}
+    .band.alt,.band.night{background:none!important;color:inherit}
+    .night-logo{display:none}
+    .reviewbar{display:none!important}
+    header.hero{min-height:420px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h2{break-after:avoid}
+    figure.q,.flow,.vol,.panel,.bar,tr,.elev,.slots,.spin{break-inside:avoid}
+    .slots{box-shadow:none;border:3px solid #c428a3}
+    .cta a{border-color:#ccc}
+    body{font-size:15.5px}
+    figure.img img{max-height:85mm;width:auto;max-width:100%;margin:0 auto}
+    footer.sources{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="topbar-home" href="/" aria-label="Electric Air Shipping — home">
+    <img src="../../assets/logo-berry-white.svg" alt="Electric Air Shipping">
+  </a>
+  <nav class="topbar-nav">
+    <a href="mailto:contact@electricairshipping.com" data-track="contact">CONTACT</a>
+    <a href="#" data-nl-open data-track="receive">RECEIVE</a>
+  </nav>
+</header>
+<div id="progress" aria-hidden="true"></div>
+
+<div class="reviewbar">
+  <span><b>DRAFT REVIEW</b></span>
+  <span><i style="background:#2e9d5b"></i>Your words (dictation / debate)</span>
+  <span><i style="background:#e0a21b"></i>ChatGPT wording, rewrite in your voice</span>
+  <span><i style="background:#d6453d"></i>Claude placeholder</span>
+  <span>⚑ = check before publishing</span>
+</div>
+
+<header class="hero">
+  <img class="hero-logo" src="images/logo-berry-white.svg" alt="Electric Air Shipping">
+  <div class="wrap">
+    <p class="kicker">EAS Research · Airship design</p>
+    <h1 data-src="toby">Airship Association Live Debate No. 3, Revisited</h1>
+    <p class="dek" data-src="toby">Or: How I Learned to Stop Worrying and Love the Ball</p>
+    <p class="byline"><a href="https://www.linkedin.com/in/tobybrandenburg/" style="color:inherit">Toby Brandenburg</a> · Electric Air Shipping · December 2026</p>
+    <p class="postlinks"><a href="/news/">&larr; All news</a><span>·</span><a href="Airship-Association-No-3-Revisited.pdf" data-track="aa3-pdf">Download PDF</a></p>
+  </div>
+</header>
+
+<main>
+<section class="band intro">
+<div class="wrap">
+
+
+
+  <p data-src="toby">The Airship Association's third live debate brought together lighter-than-air specialists from around the world to discuss airship shapes.</p>
+
+  <p class="now" data-src="toby">A huge thank you to the <a href="https://www.airship-association.org">Airship Association</a>, both for having me and for the publication of the key texts, keeping the flame alive, in a sense. Early in the debate, Gregory asked me: surely you must have watched videos or learnt about shapes? <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1738s" title="Watch this moment">28:58 ▸</a> I forgot to answer this part of his question. What I wish I'd said was that between the Airship Association's key texts (Khoury, Taylor, Camplin and a few others) and <a href="https://lynceans.org/tag/airship/">Peter Lobner's Modern Airships articles</a> (and I didn't thank Pete during the debate for how much we loved his articles), essentially, in our research, we more or less looked at every single airship ever designed and built, including all sorts of esoteric, creative, imaginary concepts. And nature too. I'd also just want to say that in <a href="https://calc.electricairshipping.com">calculator</a> v3, we're going to have the data set of basically every airship ever.</p>
+
+  <p class="bigline" data-src="toby">The rest of this article is me debriefing and responding to the debate.</p>
+
+  <figure class="q gptq" data-src="gpt">
+    <blockquote>"The central argument is not simply that the Sunship is a better airship. It's that the airship industry has historically lacked a super simple, universal mathematical framework for evaluating its most fundamental design variable: shape."</blockquote>
+    <figcaption>ChatGPT summary</figcaption>
+  </figure>
+
+  <div class="panel">
+    <h4>The debate · <a href="https://www.airship-association.org/live-debate">'Floating Ideas' live debates, The Airship Association</a></h4>
+    <ul>
+      <li><b><a href="https://www.airship-association.org">Gregory Gottlieb</a></b> · Chairman of the Airship Association (host)</li>
+      <li><b><a href="https://umanitoba.ca/asper/airships-arctic-conferences">Prof. Barry Prentice</a></b> · Professor of Supply Chain Management, Asper School of Business, University of Manitoba</li>
+      <li><b><a href="https://lynceans.org/tag/airship/">Pete Lobner</a></b> · Lyncean Group of San Diego, author of the <i>Modern Airships</i> series</li>
+      <li><b><a href="https://www.naval-airships.org/the-noon-balloon">Richard Van Treuren</a></b> · Airship historian, editor of the Naval Airship Association's <i>Noon Balloon</i></li>
+      <li><b><a href="https://www.linkedin.com/in/charles-luffman-a9a7a57/">Charles Luffman</a></b> · CEO and Technical Design Leader, LuffShips Ltd; 40+ years in lighter-than-air design (Airship Industries, CargoLifter)</li>
+      <li><b><a href="https://electricairshipping.com">Toby Brandenburg</a></b> · Electric Air Shipping</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Sections"><a href="#s1"><span>1</span>An industry frozen in time</a><a href="#s2"><span>2</span>How much volume are we missing?</a><a href="#s3"><span>3</span>Gas wants to be a bubble</a><a href="#s4"><span>4</span>The simplest, most basic, most fundamental starting point</a><a href="#s5"><span>5</span>Why our intuition fails us</a><a href="#s6"><span>6</span>A new geometric search space</a><a href="#s7"><span>7</span>Designing against known problems</a><a href="#s8"><span>8</span>What would you build with unlimited funds?</a></nav>
+</div>
+</section>
+<section class="band alt" id="s1">
+<div class="wrap">
+  <h2><span class="num">1</span>An industry frozen in time</h2>
+
+  <figure class="q">
+    <blockquote>"The cigar shape, we have to remember, evolved because of passenger travel. And passengers like to get some place fast. So speed was important, and it is a more aerodynamic shape."</blockquote>
+    <figcaption>Prof. Barry Prentice <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=727s" title="Watch this moment">12:07 ▸</a></figcaption>
+  </figure>
+
+  <p class="now" data-src="toby">It also evolved a long, long time ago, at the same time as hydrogen. The whole design of airships sort of got sidetracked from the very first step. And then, because it reached its limitations as air travel and container ships and everything else took over, it's basically been frozen in time for 100 to 200 years.</p>
+
+  <figure class="q">
+    <blockquote>"What they're doing is copying what went before and making the same mistakes [...] that have happened before. [...] Is it the right shape? Well, that's when you need to think about it."</blockquote>
+    <figcaption>Charles Luffman <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1693s" title="Watch this moment">28:13 ▸</a></figcaption>
+  </figure>
+
+  <ul class="note" data-src="gpt">
+    <li>Conventional geometry evolved around passenger transport, speed and the availability of highly buoyant lifting gases.</li>
+    <li>The emergence of commercial aviation and modern maritime shipping largely displaced airships before their architecture could meaningfully evolve.</li>
+    <li>Conventional airships may remain suitable for surveillance, tourism and inspection, but there is effectively no industrial-scale transoceanic cargo-airship industry.</li>
+  </ul>
+
+  <p class="now" data-src="toby">There are functionally no airships in industry currently. They're basically extinct. Insanity is doing the same thing. If it ain't broke, don't fix it. Well, it looks broke, so let's fix it. So that's the rationale for first-principles redesign.</p>
+
+</div>
+</section>
+<section class="band" id="s2">
+<div class="wrap">
+  <h2><span class="num">2</span>How much volume are we missing?</h2>
+
+  <figure class="q">
+    <blockquote>"The Pathfinder design is directly related to a paper [...] about the maximum size of an airship that could be built within Moffett Field Hangar One, and that worked out to be mathematically 14 million cubic feet. So that sort of insisted on there being a traditional cigar-shaped design."</blockquote>
+    <figcaption>Richard Van Treuren <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=990s" title="Watch this moment">16:30 ▸</a></figcaption>
+  </figure>
+
+  <div class="elev" data-flag="Hangar and cigar are simplified silhouettes (cigar at fineness 6 to hold 14 million ft³); Sunship outlines are projections of the 3D model scaled to 345 m long (286 m wide, 272 m tall)">
+    <figure class="ev"><svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1 · Side elevation" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif"><polygon points="27.0,216.2 28.4,241.6 33.3,249.0 38.8,256.5 45.0,263.9 52.0,271.5 59.1,278.5 66.8,285.6 72.8,290.7 79.6,296.4 84.2,300.0 315.1,300.0 319.7,296.4 326.5,290.7 332.5,285.6 340.2,278.5 347.3,271.5 354.3,263.9 360.5,256.5 366.0,249.0 370.9,241.6 372.3,216.2 372.1,210.9 371.4,205.4 370.5,199.9 369.4,194.3 368.0,188.6 366.4,182.9 364.6,177.4 350.3,134.7 348.2,129.0 345.8,123.2 340.4,112.1 334.2,101.5 327.2,91.3 319.4,81.8 311.0,72.8 301.8,64.6 292.1,57.0 281.8,50.3 271.0,44.4 259.7,39.3 248.2,35.1 236.3,31.8 224.2,29.4 212.0,28.0 199.7,27.5 187.3,28.0 175.1,29.4 163.0,31.8 151.1,35.1 139.6,39.3 128.3,44.4 117.5,50.3 107.2,57.0 97.5,64.6 88.3,72.8 79.9,81.8 72.1,91.3 65.1,101.5 58.9,112.1 53.5,123.2 51.1,129.0 49.0,134.7 34.7,177.4 32.9,182.9 31.3,188.6 29.9,194.3 28.8,199.9 27.9,205.4 27.2,210.9" fill="#c428a3" fill-opacity=".16" stroke="#c428a3" stroke-width="2.5"/><path d="M27,300 L27,267.0 Q35.8,240 85.7,240 L313.6,240 Q363.5,240 372.3,267.0 L372.3,300 Z" fill="#d9d6da" stroke="#5d5d66" stroke-width="2"/><polygon points="47.7,272.7 55.3,264.8 62.9,261.7 70.5,259.5 78.1,257.6 85.7,256.1 93.2,254.8 100.8,253.7 108.5,252.7 116.1,251.9 123.7,251.1 131.2,250.5 138.9,249.9 146.4,249.4 154.1,249.0 161.7,248.6 169.2,248.3 176.8,248.1 184.5,247.9 192.1,247.7 199.7,247.6 207.2,247.5 214.9,247.4 222.4,247.4 230.1,247.4 237.7,247.4 245.2,247.5 252.9,247.6 260.4,247.9 268.1,248.2 275.6,248.6 283.2,249.2 290.9,249.9 298.4,250.8 306.0,251.9 313.6,253.2 321.2,254.8 328.9,256.9 336.5,259.5 344.0,263.1 351.6,272.7 351.6,272.7 344.0,282.3 336.5,285.9 328.9,288.5 321.2,290.6 313.6,292.2 306.0,293.5 298.4,294.6 290.9,295.5 283.2,296.2 275.6,296.8 268.1,297.2 260.4,297.5 252.9,297.8 245.2,297.9 237.7,298.0 230.1,298.0 222.4,298.0 214.9,298.0 207.2,297.9 199.7,297.8 192.1,297.7 184.5,297.5 176.8,297.3 169.2,297.1 161.7,296.8 154.1,296.4 146.4,296.0 138.9,295.5 131.2,294.9 123.7,294.3 116.1,293.5 108.5,292.7 100.8,291.7 93.2,290.6 85.7,289.3 78.1,287.8 70.5,285.9 62.9,283.7 55.3,280.6 47.7,272.7" fill="#8b888e"/><line x1="6" y1="300" x2="394" y2="300" stroke="#5d5d66" stroke-width="1.5"/></svg><figcaption>1 · Side elevation</figcaption></figure>
+    <figure class="ev"><svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2 · Front elevation" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif"><polygon points="56.9,229.5 114.3,281.5 117.8,284.5 119.1,285.6 122.1,288.0 126.6,291.3 131.3,294.4 132.7,295.3 140.9,300.0 259.1,300.0 267.3,295.3 268.7,294.4 273.4,291.3 277.9,288.0 280.9,285.6 282.2,284.5 285.7,281.5 343.1,229.5 323.7,156.0 322.9,152.8 322.3,150.9 322.1,150.0 321.7,148.7 321.5,148.2 321.2,147.4 321.2,147.2 321.1,147.0 320.5,145.0 320.0,143.8 319.9,143.4 319.6,142.6 318.9,140.9 316.1,134.1 314.2,130.2 310.3,122.9 310.2,122.8 305.7,115.5 304.5,113.9 299.4,107.1 298.7,106.2 292.4,99.0 283.1,90.2 279.8,87.5 276.5,84.9 274.2,83.2 202.2,29.2 200.0,27.5 197.8,29.2 125.8,83.2 123.5,84.9 120.2,87.5 116.9,90.2 107.6,99.0 101.3,106.2 100.6,107.1 95.5,113.9 94.3,115.5 89.8,122.8 89.7,122.9 85.8,130.2 83.9,134.1 81.1,140.9 80.4,142.6 80.1,143.4 80.0,143.8 79.5,145.0 78.9,147.0 78.8,147.2 78.8,147.4 78.5,148.2 78.3,148.7 77.9,150.0 77.7,150.9 77.1,152.8 76.3,156.0" fill="#c428a3" fill-opacity=".16" stroke="#c428a3" stroke-width="2.5"/><path d="M245.2,300.0 L245.5,299.0 L245.8,298.0 L246.1,297.0 L246.3,296.0 L246.5,295.0 L246.7,294.0 L246.8,293.0 L246.9,292.0 L246.9,291.0 L246.9,290.0 L246.9,289.0 L246.7,288.0 L246.6,287.0 L246.3,286.0 L246.1,285.0 L245.8,284.0 L245.5,283.0 L245.2,282.0 L244.8,281.0 L244.5,280.0 L244.1,279.0 L243.8,278.0 L243.4,277.0 L243.0,276.0 L242.5,275.0 L242.1,274.0 L241.6,273.0 L241.1,272.0 L240.6,271.0 L240.1,270.0 L239.6,269.0 L239.0,268.0 L238.4,267.0 L237.8,266.0 L237.2,265.0 L236.5,264.0 L235.8,263.0 L235.1,262.0 L234.4,261.0 L233.6,260.0 L232.8,259.0 L232.0,258.0 L231.2,257.0 L230.3,256.0 L229.3,255.0 L228.4,254.0 L227.4,253.0 L226.3,252.0 L225.2,251.0 L224.0,250.0 L222.7,249.0 L221.4,248.0 L219.9,247.0 L218.4,246.0 L216.7,245.0 L214.8,244.0 L212.7,243.0 L210.2,242.0 L207.0,241.0 L200.0,240.0 L200.0,240.0 L193.0,241.0 L189.8,242.0 L187.3,243.0 L185.2,244.0 L183.3,245.0 L181.6,246.0 L180.1,247.0 L178.6,248.0 L177.3,249.0 L176.0,250.0 L174.8,251.0 L173.7,252.0 L172.6,253.0 L171.6,254.0 L170.7,255.0 L169.7,256.0 L168.8,257.0 L168.0,258.0 L167.2,259.0 L166.4,260.0 L165.6,261.0 L164.9,262.0 L164.2,263.0 L163.5,264.0 L162.8,265.0 L162.2,266.0 L161.6,267.0 L161.0,268.0 L160.4,269.0 L159.9,270.0 L159.4,271.0 L158.9,272.0 L158.4,273.0 L157.9,274.0 L157.5,275.0 L157.0,276.0 L156.6,277.0 L156.2,278.0 L155.9,279.0 L155.5,280.0 L155.2,281.0 L154.8,282.0 L154.5,283.0 L154.2,284.0 L153.9,285.0 L153.7,286.0 L153.4,287.0 L153.3,288.0 L153.1,289.0 L153.1,290.0 L153.1,291.0 L153.1,292.0 L153.2,293.0 L153.3,294.0 L153.5,295.0 L153.7,296.0 L153.9,297.0 L154.2,298.0 L154.5,299.0 L154.8,300.0 Z" fill="#d9d6da" stroke="#5d5d66" stroke-width="2"/><circle cx="200.0" cy="272.7" r="25.3" fill="#8b888e"/><line x1="6" y1="300" x2="394" y2="300" stroke="#5d5d66" stroke-width="1.5"/></svg><figcaption>2 · Front elevation</figcaption></figure>
+    <figure class="ev"><svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3 · Plan (top down)" style="width:100%;height:auto;font-family:-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif"><polygon points="27.0,172.7 27.3,176.6 28.2,181.1 29.8,186.7 31.6,192.2 33.8,197.5 36.1,202.9 38.8,208.5 41.6,213.8 44.5,219.0 47.6,224.1 50.9,229.2 54.3,234.0 57.8,238.7 61.6,243.3 65.5,247.8 74.1,256.5 81.5,262.9 91.5,270.7 102.6,278.1 114.7,283.7 126.9,288.6 139.0,292.7 152.6,296.4 163.7,298.6 176.9,300.6 187.8,301.6 199.7,302.1 211.5,301.6 222.4,300.6 235.6,298.6 246.7,296.4 260.3,292.7 272.4,288.6 284.6,283.7 296.7,278.1 307.8,270.7 317.8,262.9 325.2,256.5 333.8,247.8 337.7,243.3 341.5,238.7 345.0,234.0 348.4,229.2 351.7,224.1 354.8,219.0 357.7,213.8 360.5,208.5 363.2,202.9 365.5,197.5 367.7,192.2 369.5,186.7 371.1,181.1 372.0,176.6 372.3,172.7 372.3,145.3 372.0,141.4 371.1,136.9 369.5,131.3 367.7,125.8 365.5,120.5 363.2,115.1 360.5,109.5 357.7,104.2 354.8,99.0 351.7,93.9 348.4,88.8 345.0,84.0 341.5,79.3 337.7,74.7 333.8,70.2 325.2,61.5 317.8,55.1 307.8,47.3 296.7,39.9 284.6,34.3 272.4,29.4 260.3,25.3 246.7,21.6 235.6,19.4 222.4,17.4 211.5,16.4 199.7,15.9 187.8,16.4 176.9,17.4 163.7,19.4 152.6,21.6 139.0,25.3 126.9,29.4 114.7,34.3 102.6,39.9 91.5,47.3 81.5,55.1 74.1,61.5 65.5,70.2 61.6,74.7 57.8,79.3 54.3,84.0 50.9,88.8 47.6,93.9 44.5,99.0 41.6,104.2 38.8,109.5 36.1,115.1 33.8,120.5 31.6,125.8 29.8,131.3 28.2,136.9 27.3,141.4 27.0,145.3" fill="#c428a3" fill-opacity=".16" stroke="#c428a3" stroke-width="2.5"/><rect x="27" y="112.0" width="345.3" height="93.9" rx="40" fill="#d9d6da" stroke="#5d5d66" stroke-width="2"/><polygon points="47.7,159.0 55.3,151.1 62.9,148.0 70.5,145.8 78.1,143.9 85.7,142.4 93.2,141.1 100.8,140.0 108.5,139.0 116.1,138.2 123.7,137.4 131.2,136.8 138.9,136.2 146.4,135.7 154.1,135.3 161.7,134.9 169.2,134.6 176.8,134.4 184.5,134.2 192.1,134.0 199.7,133.9 207.2,133.8 214.9,133.7 222.4,133.7 230.1,133.7 237.7,133.7 245.2,133.8 252.9,133.9 260.4,134.2 268.1,134.5 275.6,134.9 283.2,135.5 290.9,136.2 298.4,137.1 306.0,138.2 313.6,139.5 321.2,141.1 328.9,143.2 336.5,145.8 344.0,149.4 351.6,159.0 351.6,159.0 344.0,168.6 336.5,172.2 328.9,174.8 321.2,176.9 313.6,178.5 306.0,179.8 298.4,180.9 290.9,181.8 283.2,182.5 275.6,183.1 268.1,183.5 260.4,183.8 252.9,184.1 245.2,184.2 237.7,184.3 230.1,184.3 222.4,184.3 214.9,184.3 207.2,184.2 199.7,184.1 192.1,184.0 184.5,183.8 176.8,183.6 169.2,183.4 161.7,183.1 154.1,182.7 146.4,182.3 138.9,181.8 131.2,181.2 123.7,180.6 116.1,179.8 108.5,179.0 100.8,178.0 93.2,176.9 85.7,175.6 78.1,174.1 70.5,172.2 62.9,170.0 55.3,166.9 47.7,159.0" fill="#8b888e"/></svg><figcaption>3 · Plan (top down)</figcaption></figure>
+    <div class="ev-text" data-src="toby"><p>This sized Sunship could lift 5,000 or more tonnes with more or less the same floor plan as Hangar One, which was built in 1933.</p></div>
+  </div>
+  <p class="small elev-key"><span style="color:#c428a3">■</span> Sunship, 345 m long &nbsp; <span style="color:#a9a6ab">■</span> Moffett Field Hangar One, 345 × 94 × 60 m &nbsp; <span style="color:#8b888e">■</span> 14 million ft³</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Moffett Field Hangar One</th><th class="n">Metric</th></tr></thead>
+    <tbody>
+      <tr><td>Length</td><td class="n">345.3 m</td></tr>
+      <tr><td>Width</td><td class="n">93.9 m</td></tr>
+      <tr><td>Height</td><td class="n">~60 m</td></tr>
+      <tr><td>Maximum airship volume (14 million ft³)</td><td class="n">396,436 m³</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="vol">
+    <div class="card">
+      <div class="lbl">Hangar-constrained conventional design</div>
+      <div class="big">~396,000 m³</div>
+      <div class="small">1×</div>
+    </div>
+    <div class="card hl">
+      <div class="lbl">345.3 m Sunship (VE ≈ 60%)</div>
+      <div class="big">~12,930,000 m³</div>
+      <div class="small"><b>32.6×</b></div>
+    </div>
+  </div>
+
+
+
+  <figure class="img">
+    <img src="images/same-length-same-volume.png" alt="Chain of Sunships and cigars, alternating same length and same volume, drawn to scale from the 3D model">
+    <figcaption data-src="toby">In large but buildable size ranges, the volume difference is critical for ultra-heavy payload.</figcaption>
+  </figure>
+
+  <p class="now" data-src="toby">The infrastructure itself is a product of historical design decisions.</p>
+
+  <figure class="q toby">
+    <blockquote>"No one builds a skyscraper in a hangar and then wheels it out."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6002s" title="Watch this moment">1:40:02 ▸</a></figcaption>
+  </figure>
+
+  <figure class="q toby">
+    <blockquote>"The hangar in Germany, in coincidentally Brandenburg, which is my surname, is still standing, and that's an excellent proof that convex structures can be built to incredibly large sizes without internal supports."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6010s" title="Watch this moment">1:40:10 ▸</a></figcaption>
+  </figure>
+
+  <figure class="q">
+    <blockquote>"It remains, I think, one of the largest unsupported internal structures in the world. [...] If Richard were still with us, he would talk about the Vehicle Assembly Building in Florida, but actually that's a fundamentally different type of structure, because it has a lot of internal support."</blockquote>
+    <figcaption>Gregory Gottlieb, host <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6033s" title="Watch this moment">1:40:33 ▸</a></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure class="img"><a href="https://en.wikipedia.org/wiki/Hangar_One_(Moffett_Federal_Airfield)#"><img src="images/hangar-one-moffett-1930s.jpg" alt="Hangar One at Moffett Field in the mid-1930s, doors open, with cars parked outside"></a><figcaption>Hangar One, Moffett Field, California, mid-1930s. Photo: <a href="https://en.wikipedia.org/wiki/Hangar_One_(Moffett_Federal_Airfield)#">Wikipedia</a></figcaption></figure>
+    <figure class="img"><a href="https://en.wikipedia.org/wiki/Brand-Briesen_Airfield#/media/File:Brand_Cargolifter_Halle.jpg"><img src="images/cargolifter-hangar-brand.jpg" alt="The former CargoLifter hangar at Brand, Brandenburg, a vast white dome-ended shed in a field"></a><figcaption>The former CargoLifter hangar, Brand, Brandenburg. Photo: <a href="https://en.wikipedia.org/wiki/Brand-Briesen_Airfield#/media/File:Brand_Cargolifter_Halle.jpg">Wikipedia</a></figcaption></figure>
+  </div>
+
+  <p class="now" data-src="toby" data-flag="Keep the resort joke?">The irony is that both hangars are the closest thing to the optimal airship, because they're large convex structures without internal supports, but they're still pretty far away. And the convex construction matters. Gregory's own words were that the other building is a fundamentally different kind of structure, and he's right, because it's rectilinear and has internal vertical supports. (Maybe I'll buy the Brandenburg hangar one day and run the resort.)</p>
+
+</div>
+</section>
+<section class="band alt" id="s3">
+<div class="wrap">
+  <h2><span class="num">3</span>Gas wants to be a bubble</h2>
+
+  <figure class="q">
+    <blockquote>"In recent years, I've become enamored with the idea that we should look at many other shapes, particularly spherical, because [...] the sphere represents the largest enclosed volume with the least amount of structural weight."</blockquote>
+    <figcaption>Richard Van Treuren <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1018s" title="Watch this moment">16:58 ▸</a></figcaption>
+    <div class="resp" data-src="gpt"><b>EAS</b>VE quantifies volumetric performance.</div>
+  </figure>
+
+  <p class="now" data-src="toby">Richard, mate, if you're enamored with the idea, then you're going to love our project. Often people talk about the least structural weight and the least surface area, which is true. But we think that's secondary. The reason the sphere is the largest enclosed volume is because it's <b>isotropic</b>. It's the same in all directions from the centre. That's the more important property, really. But you're right, we do want to be close to a sphere, but not perfectly spherical. That's the place to look.</p>
+
+  <figure class="q">
+    <blockquote>"The limitation is the stress that occurs, what they call hoop stress, as the airship gets bigger in diameter. If it's an inflatable, the more stress you have, and there is a limitation as to how much the material can hold, which is why again we end up going to rigid airships when we get to bigger sizes."</blockquote>
+    <figcaption>Prof. Barry Prentice <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=2016s" title="Watch this moment">33:36 ▸</a></figcaption>
+    <div class="resp" data-src="gpt"><b>EAS</b>Rigid-geodesic architecture.</div>
+  </figure>
+
+  <p class="now" data-src="toby">So we're talking about rigid-framed, close-to-spherical airships.</p>
+
+  <figure class="q">
+    <blockquote>"Something that we have to bear in mind is that air wants to form, or the gases want to form, a bubble. So you have a lot of stress. [...] When you're trying to force air into, or the gas into, a shape that's not spherical, you get a lot more stress."</blockquote>
+    <figcaption>Prof. Barry Prentice <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=4524s" title="Watch this moment">1:15:24 ▸</a></figcaption>
+    <div class="resp" data-src="gpt"><b>EAS</b>Low VS, near-spherical, compact, doubly curved, rigid envelope.</div>
+  </figure>
+
+  <figure class="q">
+    <blockquote>"To make the actual aerostat in a lenticular form, you need a way to keep that form, because it's going to try to become a sphere when you put pressure in it."</blockquote>
+    <figcaption>Charles Luffman <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5404s" title="Watch this moment">1:30:04 ▸</a></figcaption>
+    <div class="resp" data-src="gpt"><b>EAS</b>Work with desirable spherical properties rather than against them.</div>
+  </figure>
+
+  <p class="now" data-src="toby">We want to start again from scratch, we want to be close to spherical, and you can fit more volume into a prime dimension than you would expect.</p>
+
+
+</div>
+</section>
+<section class="band" id="s4">
+<div class="wrap">
+  <h2><span class="num">4</span>The simplest, most basic, most fundamental starting point</h2>
+  <p class="sectdek" data-src="toby">VS and VE turn these qualitative observations into quantitative design metrics. They are complementary rather than interchangeable. The sphere is the measuring stick here. There is only the measuring sphere. We are in volume land.</p>
+
+  <figure class="q">
+    <blockquote>"Conceptuality operates experimentally, independent of size."</blockquote>
+    <figcaption>R. Buckminster Fuller, <i>Synergetics</i>, §501.03</figcaption>
+  </figure>
+
+  <h3>VS · Shape-Volume Scalar</h3>
+  <p class="now" data-src="toby">In a way, VS is kind of the dumbest thing ever. In another way, it's really perfect. VS is generally just a rule of thumb. It's supposed to be the simplest thing in the world: your basic three aspect ratios, from the front, side and top views. We also defined it mathematically, to stick it to the haters in a sense, and to answer my questions about what it really is.</p>
+
+  <div class="eq"><i>VS</i> = <i>R</i><sub>1</sub> × <i>R</i><sub>2</sub> × <i>R</i><sub>3</sub></div>
+
+  <ul class="note" data-src="gpt">
+    <li>Where <i>R</i><sub>1</sub> = length / height, <i>R</i><sub>2</sub> = length / width, <i>R</i><sub>3</sub> = width / height.</li>
+    <li>Measure an airship with a ruler, from a drawing, or even approximately with your thumb at a distance.</li>
+    <li>Dimensionless and scale-invariant.</li>
+    <li>Quantifies geometric self-proportionality.</li>
+    <li>Extended into discrete and continuous mathematical formulations.</li>
+    <li>Computational implementation using approximately 70,000 sampled orientations.</li>
+  </ul>
+
+  <p class="now" data-src="toby">Here is a super rough visualiser of the 3D objects I happened to have handy on my laptop.</p>
+  <div class="slots" id="vsSlots" aria-label="VS slot machine: shapes shown in side, top and front views with their aspect ratios">
+    <div class="slots-head"><span>Side view</span><span>Top view</span><span>Front view</span></div>
+    <div class="slots-reels">
+      <div class="reel"><div class="strip"></div></div>
+      <div class="reel"><div class="strip"></div></div>
+      <div class="reel"><div class="strip"></div></div>
+      <button class="lever" type="button" aria-label="Spin to the next shape"><span></span></button>
+    </div>
+    <div class="slots-nums"><span class="rv">–</span><span class="rv">–</span><span class="rv">–</span></div>
+    <div class="slots-out"><span class="sname">–</span><span class="sform">Simple VS = –</span></div>
+    <div class="slots-ctl"><button type="button" class="sc-prev" aria-label="Previous shape">‹</button><button type="button" class="sc-play" aria-label="Pause">❚❚</button><button type="button" class="sc-next" aria-label="Next shape">›</button><span class="sc-count"></span></div>
+  </div>
+
+  <figure class="q">
+    <blockquote>"The main problem for the traditional shape is on the ground. [...] They have to align with the wind, and so they're generally held on a mast, and they have to be able to weathervane around that mast, and in so doing they take up a circular diameter of twice their length. So that's a large area, and if you've got large airships all over an airfield, well, you're not going to have many of them, because the airfield would have to be very, very big."</blockquote>
+    <figcaption>Charles Luffman <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=844s" title="Watch this moment">14:04 ▸</a></figcaption>
+  </figure>
+
+  <figure class="q">
+    <blockquote>"Trying to hold them in a static position is very difficult against the broadside. [...] When you move them into a hangar, well, you've got to stop that from happening, otherwise they swing into the hangar, and any objects on the airfield are going to be in the way of them, that they can bash into. And there's been a number of accidents this way."</blockquote>
+    <figcaption>Charles Luffman <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=894s" title="Watch this moment">14:54 ▸</a></figcaption>
+  </figure>
+
+  <p class="now" data-src="toby">That's another argument for low VS and self-proportionality.</p>
+
+  <p class="small" data-src="toby">(This chapter only talks about 'simple VS', the rule of thumb. For VS<sub>∞</sub>, see the <a href="https://calc.electricairshipping.com">actual calculator</a>.)</p>
+
+  <h3>VE · Volume Efficiency</h3>
+  <p class="now" data-src="toby">Really, VE should be the starting point in airship design. VE is literally the shape divided by its minimum ball: shape divided by sphere, the volume of the shape divided by the volume of the sphere, expressed as a percentage.</p>
+
+  <div class="eq"><i>VE</i> = <span class="frac"><span><i>V</i><sub>shape</sub></span><span><i>V</i><sub>minimum bounding sphere</sub></span></span> × 100%</div>
+
+  <p class="note" data-src="gpt">The sphere establishes unity: VS = 1, VE = 100%.</p>
+
+  <div class="spin" id="spinPair" aria-label="Sunship and a conventional cigar airship, each rotating inside its bounding sphere">
+    <figure><canvas data-m="sun"></canvas><figcaption>Sunship<br><b>VE ~60%</b></figcaption></figure>
+    <figure><canvas data-m="cig"></canvas><figcaption>Conventional cigar<br><b>VE ~3%</b></figcaption></figure>
+  </div>
+
+  <figure class="q toby">
+    <blockquote>"For any size it is about 3% efficient compared to a sphere, in terms of enclosing volume for a prime dimension. So a cigar-shaped airship is actually extremely inefficient at enclosing volume, and that becomes an issue when volume provides you lift and you need lots of lift to carry useful amounts of cargo."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1268s" title="Watch this moment">21:08 ▸</a></figcaption>
+  </figure>
+
+</div>
+</section>
+<section class="band alt" id="s5">
+<div class="wrap">
+  <h2><span class="num">5</span>Why our intuition fails us</h2>
+
+  <div class="bars" aria-label="Volume efficiency by shape">
+    <div class="bar"><div class="lab"><b>Conventional cigar</b><span>VS 25<strong>3%</strong></span></div><div class="track"><div class="fill" style="width:3%"></div></div></div>
+    <div class="bar"><div class="lab"><b>ATLANT (estimated)</b><span>VS ~17.7<strong>~7.7%</strong></span></div><div class="track"><div class="fill" style="width:7.7%"></div></div></div>
+    <div class="bar hl"><div class="lab"><b>Sunship</b><span>VS 1.6<strong>~54–65%</strong></span></div><div class="track"><div class="fill" style="width:54%;border-radius:4px 0 0 4px;float:left"></div><div class="fill" style="width:11%;opacity:.4;border-radius:0 4px 4px 0;float:left"></div></div></div>
+    <div class="bar"><div class="lab"><b>Standard Gömböc</b><span>VS 1.54<strong>68.7%</strong></span></div><div class="track"><div class="fill" style="width:68.7%"></div></div></div>
+    <div class="bar"><div class="lab"><b>Sphere</b><span>VS 1<strong>100%</strong></span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+  </div>
+  <p class="small">Volume efficiency (VE) by shape. Lower VS means more self-proportional.</p>
+
+  <figure class="q">
+    <blockquote>"If you think back to the work that Gennady Verba did in Russia and his design, it very much has that sort of shape, where it's a rounded top and a flat bottom and longer than it is wide."</blockquote>
+    <figcaption>Prof. Barry Prentice <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5675s" title="Watch this moment">1:34:35 ▸</a></figcaption>
+  </figure>
+
+  <figure class="q">
+    <blockquote>"It'll be interesting to compare any ATLANT that is built, and how it flies, to the Electric Air Shipping shape, given the similarities between the two."</blockquote>
+    <figcaption>Gregory Gottlieb, host <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5796s" title="Watch this moment">1:36:36 ▸</a></figcaption>
+  </figure>
+
+  <p class="now" data-src="toby">When Gregory, Pete and, a bit, Barry brought up ATLANT, they said there's a similarity because it's got a curved top and it's longer than it is wide. I think what they meant to say was wider than usual, because they [airships] are all longer than they are wide and they all have a curved top. It looks a bit like a loaf of bread.</p>
+
+  <p class="now" data-src="toby">But the key point, the most crucial thing, is you have to think of your airship from three prime dimensions, because it's a volume-based shape. From the side and from the top, the ATLANT airship is still a high-VS, elongated shape.</p>
+
+  <p class="now" data-src="toby">Conventional cigar airships and the ATLANT variation are <b>so much more the same when compared to each other than the Gömböc is compared to either of them</b>. The two shapes are closer to each other than the Gömböc is to either, by a huge measure. Both of them, when measured on VS or VE, or by eye, are actually extremely different to the Sunship.</p>
+
+</div>
+</section>
+<section class="band" id="s6">
+<div class="wrap">
+  <h2><span class="num">6</span>A new geometric search space</h2>
+
+  <figure class="q">
+    <blockquote>"Please don't take me off your Christmas card list for what I'm about to say. But you've already said that you start with 100% efficiency with a sphere, and then you want to create the shape that is closest to a sphere that will give you added advantages in aerodynamics and other things."</blockquote>
+    <figcaption>Gregory Gottlieb, host <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5478s" title="Watch this moment">1:31:18 ▸</a></figcaption>
+  </figure>
+
+  <p class="now" data-src="toby">Listening back, what I wish I'd said is this:<br>The reason we want to work close to a sphere is for <b>aerostatic properties</b>. Aerodynamics really is second. Aerostatics is the primary reason. We want that aerostatic lift, and we want the maximum it's physically possible to get at any size. So we have no choice but to get close to a sphere, because that's the way nature tells us we enclose lots of volume, and we need volume. (And Gregory is still on my Christmas card list, no worries.)</p>
+
+  <figure class="q toby">
+    <blockquote>"The shape that we used was discovered in 2006 [...] by two Hungarian mathematicians. [...] Gömböc is Hungarian for sphere-ish. So it's very close to a sphere in a lot of ways, but it has some really unique properties that no other shape has."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5518s" title="Watch this moment">1:31:58 ▸</a></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure class="img"><img src="images/gomboc-viewed-from-above.jpg" alt="Gömböc viewed from above, with an arrow marking its preferred direction"><figcaption>Gömböc, viewed from above</figcaption></figure>
+    <figure class="img"><img src="images/gomboc-classification.jpg" alt="Classification table of convex bodies by number of stable and unstable equilibria"><figcaption>The Markovian march towards the Gömböc. The Gömböc sits alone in the mono-monostatic (top-left) class. From <a href="https://www.researchgate.net/profile/Gabor-Domokos/publication/225169051_Pebbles_Shapes_and_Equilibria/links/0912f50acff47aa712000000/Pebbles-Shapes-and-Equilibria.pdf"><i>Pebbles, Shapes, and Equilibria</i></a> – <a href="https://www.researchgate.net/profile/Gabor-Domokos">Gábor Domokos</a>, <a href="https://www.researchgate.net/profile/Andras-Sipos">András Árpád Sipos</a>, <a href="https://www.researchgate.net/scientific-contributions/Timea-Szabo-59278574">Tímea Szabó</a> &amp; <a href="https://www.researchgate.net/profile/Peter-Varkonyi">Péter Várkonyi</a></figcaption></figure>
+  </div>
+
+  <figure class="q toby">
+    <blockquote>"It's very self-proportional, like a sphere. But unlike, say, a lenticular: (if you pump up your lenticular and make it more and more spherical), the lenticular shape is always symmetrical in one axis. Whereas the Gömböc shape naturally is a little longer than it is wide or tall, but is basically spherical, and it maintains a lot of the properties we want from a sphere. It's very structurally strong. It contains heaps of volume. It's around 60 to 70% volume efficient, and that's very high. Volume efficiency drops away from 100% sort of exponentially fast, so it's very hard to have a natural direction and volume."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5607s" title="Watch this moment">1:33:27 ▸</a></figcaption>
+  </figure>
+
+  <figure class="q toby">
+    <blockquote>"It's possible to have a shape that is close to a bowl on a plate, but also squished so that it has a natural forwards direction, for much more efficient forwards cruising. But that's a very, very rare area of shapes."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=4063s" title="Watch this moment">1:07:43 ▸</a></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure class="img"><img src="images/smoke-sphere.jpg" alt="Smoke test of a sphere showing a turbulent wake"><figcaption>Smoke test: sphere, turbulent wake</figcaption></figure>
+    <figure class="img"><img src="images/smoke-sunship-model.jpg" alt="Smoke test of a Sunship model showing smooth flow"><figcaption>Smoke test: Sunship model, attached flow</figcaption></figure>
+  </div>
+
+</div>
+</section>
+<section class="band alt" id="s7">
+<div class="wrap">
+  <h2><span class="num">7</span>Designing against known problems</h2>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:22%">Panellist</th><th>Problem identified</th><th style="width:34%">Sunship design response</th></tr></thead>
+    <tbody data-src="gpt">
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=727s" title="Watch this moment">12:07 ▸</a></td><td>Cigar shape evolved primarily for passenger transport and speed.</td><td>Purpose-designed for ultra-heavy freight.</td></tr>
+      <tr><td>Charles<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=844s" title="Watch this moment">14:04 ▸</a></td><td>Conventional airships struggle with ground handling and broadside winds.</td><td>Low VS geometry; complex curvature, resistant to the tent effect.</td></tr>
+      <tr><td>Charles<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=860s" title="Watch this moment">14:20 ▸</a></td><td>Weathervaning on a mast takes up a circle twice the airship's length.</td><td>Flat base and variable buoyancy for fixed-position landing.</td></tr>
+      <tr><td>Richard<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1018s" title="Watch this moment">16:58 ▸</a></td><td>The sphere gives the largest enclosed volume for the least structural weight.</td><td>Near-spherical, high VE geometry.</td></tr>
+      <tr><td>Pete<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1117s" title="Watch this moment">18:37 ▸</a></td><td>Airborne cargo exchange (Flying Whales style) is difficult for a cigar shape in gusting conditions.</td><td>Static, grounded, modular cargo exchange.</td></tr>
+      <tr><td>Pete<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1378s" title="Watch this moment">22:58 ▸</a></td><td>Elongated non-rigid envelopes struggle to maintain structural integrity.</td><td>Rigid-geodesic, doubly curved envelope.</td></tr>
+      <tr><td>Charles<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=1693s" title="Watch this moment">28:13 ▸</a></td><td>The industry repeatedly copies historical designs and their mistakes.</td><td>First-principles redesign using VS/VE.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=2016s" title="Watch this moment">33:36 ▸</a></td><td>Hoop stress limits inflatable airship scalability.</td><td>Rigid architecture, not pressure-dependent.</td></tr>
+      <tr><td>Charles<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=2233s" title="Watch this moment">37:13 ▸</a></td><td>Multi-lobed envelopes introduce structural instability.</td><td>Single convex envelope.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=2429s" title="Watch this moment">40:29 ▸</a></td><td>Multi-lobed designs add material and weight.</td><td>Geometrically compact, material-efficient envelope.</td></tr>
+      <tr><td>Barry, Charles<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=2446s" title="Watch this moment">40:46 ▸</a></td><td>Differential solar heating and shifting gas bags create stability problems.</td><td>Single thermal lifting volume, controlled heating and venting.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=3160s" title="Watch this moment">52:40 ▸</a></td><td>Hybrid lift burns more fuel and reduces payload over long-distance freight.</td><td>Fully aerostatic thermal lift, independent of airspeed.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=3792s" title="Watch this moment">1:03:12 ▸</a></td><td>Thermal lift gives better buoyancy control but needs much greater volume.</td><td>High VE geometry makes thermal lift practical to explore.</td></tr>
+      <tr><td>Pete<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=4241s" title="Watch this moment">1:10:41 ▸</a></td><td>Lenticular airships face high-speed flight stability issues.</td><td>Directional Gömböc-derived geometry and integrated aerodynamic systems.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=4524s" title="Watch this moment">1:15:24 ▸</a></td><td>Forcing gas into non-spherical envelopes adds stress and material.</td><td>Near-spherical geometry and rigid-geodesic construction.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=5845s" title="Watch this moment">1:37:25 ▸</a></td><td>Hangar requirements constrain airship design and scale.</td><td>Ruggedised architecture intended for hangar-free construction and operation.</td></tr>
+      <tr><td>Barry<a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6475s" title="Watch this moment">1:47:55 ▸</a></td><td>Gas management is an often-overlooked airship design problem.</td><td>Atmospheric air, Smart Heating and Smart Vents.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure class="q">
+    <blockquote>"I'm very concerned about gas management. I think this is the area of an airship that is often overlooked. You can have any shape you want, but you have to remember that the gas is going to do what it wants to do."</blockquote>
+    <figcaption>Prof. Barry Prentice <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6475s" title="Watch this moment">1:47:55 ▸</a></figcaption>
+  </figure>
+
+</div>
+</section>
+<section class="band" id="s8">
+<div class="wrap">
+  <h2><span class="num">8</span>What would you build with unlimited funds?</h2>
+
+  <figure class="q">
+    <blockquote>"If you had unlimited funds and were able to build one airship that had to be commercially viable, which of the shapes we have discussed would you choose?"</blockquote>
+    <figcaption>Gregory Gottlieb, host <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6147s" title="Watch this moment">1:42:27 ▸</a></figcaption>
+  </figure>
+
+  <figure class="q toby">
+    <blockquote>"If I had unlimited funds, I would choose to build a Sunship. The reasons being: <span class="kw">highly self-proportional</span>, as evidenced by its low VS. It's very <span class="kw">volume efficient</span>, because it has a volume efficiency of about 60%. It's double convex, so <span class="kw">extremely strong structurally</span>. And because it's thermal lift, it has <span class="kw">variable buoyancy</span>, and <span class="kw">surprisingly good aerodynamics</span> with some systems that we can do. So it's really suited to ultra-heavy freight over long distance, which is where there's <span class="kw">huge market demand</span>."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6343s" title="Watch this moment">1:45:43 ▸</a></figcaption>
+  </figure>
+
+  <div class="flow" data-src="toby">
+    <div class="step">Highly self-proportional</div>
+    <div class="arr">↓</div>
+    <div class="step">Volume efficient</div>
+    <div class="arr">↓</div>
+    <div class="step">Extremely strong structurally</div>
+    <div class="arr">↓</div>
+    <div class="step">Variable buoyancy</div>
+    <div class="arr">↓</div>
+    <div class="step">Surprisingly good aerodynamics</div>
+    <div class="arr">↓</div>
+    <div class="step last">Huge market demand</div>
+  </div>
+
+
+
+</div>
+</section>
+<section class="band night">
+<div class="wrap">
+  <div class="cta">
+    <a href="https://calc.electricairshipping.com"><b>Calculator</b><span>Measure any shape's VS and VE</span></a>
+    <a href="https://electricairshipping.com/knowledgebase"><b>Knowledge base</b><span>The Shape-Volume Scalar, the Sunship design and more</span></a>
+    <a href="https://www.youtube.com/watch?v=kRbG7luzgDs"><b>Watch the debate</b><span>Live Debate No. 3: Airships – what shape should they be?</span></a>
+  </div>
+
+  <p class="now" data-src="toby">This was my first debate, and I was so nervous. Looking back, I say "and" a lot, and I was quite tripped up, because I'd sort of forgotten the debate was going to roll as a procession of shapes, one by one, and also it was like 3 or 4 a.m. I thought we were going to be talking about the concept of shape itself a bit more. But it was pretty cool. I'd love to do more talks about it, podcast-type stuff, and to encourage other people to help get this out there.</p>
+
+  <figure class="q toby">
+    <blockquote>"If anyone's interested, I'd love to contact anyone in the community. They can find me on <a href="https://www.linkedin.com/in/tobybrandenburg/">LinkedIn</a> or at <a href="https://electricairshipping.com">our website</a>."</blockquote>
+    <figcaption>Toby Brandenburg, in the debate <a class="ts" href="https://www.youtube.com/watch?v=kRbG7luzgDs&amp;t=6330s" title="Watch this moment">1:45:30 ▸</a></figcaption>
+  </figure>
+
+  <footer class="sources">
+    <b>Sources</b>
+    <ol>
+      <li>The Airship Association, Live Debate No. 3: "Airships – What shape should they be?", 5 December 2026. <a href="https://www.youtube.com/watch?v=kRbG7luzgDs">youtube.com/watch?v=kRbG7luzgDs</a></li>
+      <li>NASA Ames, Hangar One historic property dimensions. <a href="https://historicproperties.arc.nasa.gov">historicproperties.arc.nasa.gov</a></li>
+      <li>T. Brandenburg (2026), <i>The Shape-Volume Scalar</i>. <a href="https://electricairshipping.com/knowledgebase">Knowledge base</a></li>
+      <li>T. Brandenburg &amp; B. Brandenburg, <i>The Sunship: A Volumetric-Thermal Cargo Airship – Conceptual Design V1</i>. <a href="https://electricairshipping.com/knowledgebase">Knowledge base</a></li>
+      <li>P. L. Várkonyi &amp; G. Domokos (2006), "Mono-monostatic bodies: the answer to Arnold's question", <i>The Mathematical Intelligencer</i>.</li>
+      <li>G. Domokos, A. Á. Sipos, T. Szabó &amp; P. L. Várkonyi, <a href="https://www.researchgate.net/profile/Gabor-Domokos/publication/225169051_Pebbles_Shapes_and_Equilibria/links/0912f50acff47aa712000000/Pebbles-Shapes-and-Equilibria.pdf"><i>Pebbles, Shapes, and Equilibria</i></a>.</li>
+    </ol>
+  </footer>
+
+  <img class="night-logo" src="images/logo-berry-white.svg" alt="Electric Air Shipping">
+</div>
+</section>
+</main>
+<script src="spin-data.js"></script>
+<script src="slots-data.js"></script>
+<script>
+{
+  const box=document.getElementById('spinPair');
+  if(box&&window.EAS_SPIN){
+    const EL=30*Math.PI/180, reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items=[...box.querySelectorAll('canvas')].map(cv=>{const m=EAS_SPIN[cv.dataset.m];return {cv,ctx:cv.getContext('2d'),v:m.v,e:m.e,t:m.t,n:m.v.length/3}});
+    const size=()=>items.forEach(it=>{const r=it.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;it.cv.width=Math.round(r.width*d);it.cv.height=Math.round(r.width*d);});
+    const sphere=[];{const N=24;for(let la=-75;la<=75;la+=15){const ring=[];const y=Math.sin(la*Math.PI/180),r=Math.cos(la*Math.PI/180);for(let k=0;k<=N;k++){const a=2*Math.PI*k/N;ring.push([r*Math.cos(a),y,r*Math.sin(a)]);}sphere.push(ring);}
+      for(let lo=0;lo<180;lo+=15){const ring=[];const a=lo*Math.PI/180;for(let k=0;k<=N;k++){const t=2*Math.PI*k/N;ring.push([Math.cos(t)*Math.cos(a),Math.sin(t),Math.cos(t)*Math.sin(a)]);}sphere.push(ring);}}
+    const draw=(it,ang)=>{const {cv,ctx}=it,W=cv.width,s=W*0.44,cx=W/2,cy=W/2;
+      const ca=Math.cos(ang),sa=Math.sin(ang),ce=Math.cos(EL),se=Math.sin(EL);
+      const P=(x,y,z)=>{const x1=x*ca+z*sa,z1=-x*sa+z*ca;const y1=y*ce-z1*se;return [cx+x1*s,cy-y1*s];};
+      ctx.fillStyle='#0a0a0b';ctx.fillRect(0,0,W,W);
+      ctx.strokeStyle='rgba(200,200,205,.45)';ctx.lineWidth=Math.max(1,W/700);ctx.beginPath();
+      for(const ring of sphere){ring.forEach((p,k)=>{const q=P(p[0],p[1],p[2]);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});}ctx.stroke();
+      const v=it.v,pts=new Float32Array(it.n*2);for(let i=0;i<it.n;i++){const q=P(v[3*i]/1000,v[3*i+1]/1000,v[3*i+2]/1000);pts[2*i]=q[0];pts[2*i+1]=q[1];}
+      ctx.fillStyle='rgba(150,30,140,.16)';const t=it.t;for(let i=0;i<t.length;i+=3){ctx.beginPath();ctx.moveTo(pts[2*t[i]],pts[2*t[i]+1]);ctx.lineTo(pts[2*t[i+1]],pts[2*t[i+1]+1]);ctx.lineTo(pts[2*t[i+2]],pts[2*t[i+2]+1]);ctx.fill();}
+      ctx.strokeStyle='rgba(255,150,20,.75)';ctx.lineWidth=Math.max(.8,W/900);ctx.beginPath();const e=it.e;for(let i=0;i<e.length;i+=2){ctx.moveTo(pts[2*e[i]],pts[2*e[i]+1]);ctx.lineTo(pts[2*e[i+1]],pts[2*e[i+1]+1]);}ctx.stroke();};
+    let ang=0.6,last=0,on=true,raf=0;
+    const frame=ts=>{if(last)ang+=(ts-last)/1000*0.45;last=ts;items.forEach(it=>draw(it,ang));if(on&&!reduce)raf=requestAnimationFrame(frame);};
+    size();items.forEach(it=>draw(it,ang));
+    if(!reduce){new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on){last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}}).observe(box);}
+    window.addEventListener('resize',()=>{size();items.forEach(it=>draw(it,ang));});
+  }
+}
+</script>
+<script>
+{
+  const S=window.EAS_SLOTS||[];
+  const root=document.getElementById('vsSlots');
+  if(root&&S.length){
+    const reels=[...root.querySelectorAll('.strip')], nums=[...root.querySelectorAll('.rv')];
+    const nameEl=root.querySelector('.sname'), formEl=root.querySelector('.sform');
+    const COPIES=4, reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const grad={grey:['#c9c6cc','#7d7a81'],pink:['#ea5fc9','#9b1f81']};
+    const cell=(sh,v)=>{const g=grad[sh.c];const id='g'+Math.random().toString(36).slice(2,8);
+      return '<div class="cell"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[1]+'"/></linearGradient></defs><path d="'+sh.v[v]+'" fill="url(#'+id+')" fill-rule="evenodd"/></svg></div>';};
+    reels.forEach((st,v)=>{let h='';for(let k=0;k<COPIES;k++)h+=S.map(sh=>cell(sh,v)).join('');st.innerHTML=h;});
+        let cur=0, busy=false;
+    const H=()=>root.querySelector('.cell').getBoundingClientRect().height;
+    const place=(st,idx,anim,dur)=>{st.style.transition=anim?'transform '+dur+'s cubic-bezier(.2,.75,.25,1)':'none';st.style.transform='translateY('+(-idx*H())+'px)';};
+    const show=i=>{const sh=S[i];if(count)count.textContent=(i+1)+' / '+S.length;sh.r.forEach((r,k)=>nums[k].innerHTML='<span class="fl">'+sh.f[k]+'</span>R<sub>'+(k+1)+'</sub> = '+r);nameEl.textContent=sh.n+(sh.tag?' '+sh.tag:'');
+      formEl.innerHTML='Simple VS = '+sh.r.join(' × ')+' = <b>'+sh.vs+'</b>'+' <span class="ve">VE '+sh.ve+'</span>';};
+    const lever=root.querySelector('.lever');
+    const count=root.querySelector('.sc-count');
+    const spin=(dir=1)=>{if(busy)return;busy=true;lever.classList.add('pull');setTimeout(()=>lever.classList.remove('pull'),420);
+      const n=S.length,nxt=(cur+dir+n)%n;
+      nums.forEach(x=>x.textContent='…');formEl.textContent='Simple VS = …';
+      reels.forEach((st,k)=>{const from=dir>0?cur:cur+n*2, to=dir>0?nxt+n*2:nxt;place(st,from,false);void st.offsetHeight;place(st,to,!reduce,1.0+k*0.4);});
+      const total=reduce?0:(1.0+2*0.4)*1000+60;
+      setTimeout(()=>{cur=nxt;reels.forEach(st=>place(st,cur,false));show(cur);busy=false;},total);};
+    reels.forEach(st=>place(st,cur,false));show(cur);
+    let playing=!reduce,timer=null;
+    const playBtn=root.querySelector('.sc-play');
+    const setPlay=p=>{playing=p;clearInterval(timer);if(p)timer=setInterval(()=>spin(1),4200);playBtn.textContent=p?'❚❚':'▶';playBtn.setAttribute('aria-label',p?'Pause':'Play');};
+    playBtn.addEventListener('click',()=>setPlay(!playing));
+    root.querySelector('.sc-next').addEventListener('click',()=>{setPlay(false);spin(1);});
+    root.querySelector('.sc-prev').addEventListener('click',()=>{setPlay(false);spin(-1);});
+    lever.addEventListener('click',()=>{spin(1);if(playing)setPlay(true);});
+    setPlay(playing);
+    window.addEventListener('resize',()=>reels.forEach(st=>place(st,cur,false)));
+    window.addEventListener('beforeprint',()=>{setPlay(false);cur=S.length-1;reels.forEach(st=>place(st,cur,false));show(cur);});
+  }
+}
+</script>
+<script>
+{const b=document.getElementById('progress');if(b){const u=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?h.scrollTop/m*100:0)+'%';};addEventListener('scroll',u,{passive:true});u();}}
+</script>
+<script src="../../assets/newsletter.js" defer></script>
+<script src="../../assets/menu.js" defer></script>
+</body>
+</html>
