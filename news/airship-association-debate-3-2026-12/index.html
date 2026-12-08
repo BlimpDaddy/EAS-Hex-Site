@@ -267,26 +267,28 @@
     --base:#fffaf6; --card:#ffffff; --ink:#1b1b1f; --muted:#5f5a57; --line:#ece2da;
     --tint:rgba(255,255,255,.62); --berry-soft:#fbeee6; --track:#efe9e4; --bar:#bdb6b0;
     --diagram:#ffffff;
-    --w-orange:rgba(255,153,0,.16); --w-tooth:rgba(119,203,189,.22); --w-berry:rgba(196,40,163,.09); --w-tooth2:rgba(159,234,204,.20);
   }
   [data-theme="dark"]{
     --base:#1b1a19; --card:#252321; --ink:#ece7e2; --muted:#a8a09a; --line:#38332f;
     --tint:rgba(255,255,255,.04); --berry-soft:#33282a; --track:#34302d; --bar:#6f6862;
     --berry:#e05cc4; --diagram:#f4f0ec;
-    --w-orange:rgba(255,153,0,.13); --w-tooth:rgba(14,97,93,.42); --w-berry:rgba(196,40,163,.16); --w-tooth2:rgba(119,203,189,.08);
     color-scheme:dark;
+  }
+  /* Background: one slow vertical fade through EAS colours, a change of
+     colour every chapter or two (it spans the whole article, so it moves
+     with the reading, no script), plus faint outline hexagons, pentagons
+     and lines in berry, orange and toothpaste. */
+  :root,[data-theme="light"]{
+    --fade:linear-gradient(180deg,#fffaf6 0%,#eef8f5 9%,#e2f4ee 20%,#fdf2e5 32%,#fde8d3 43%,#fbeef6 55%,#f3e8f6 66%,#e5f5ef 78%,#fdf0e1 89%,#fffaf6 100%);
+    --candy:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%222400%22 viewBox=%220 0 1200 2400%22 fill=%22none%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%22140.0,106.0 204.1,143.0 204.1,217.0 140.0,254.0 75.9,217.0 75.9,143.0%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.3%22 fill=%22%2377cbbd%22 fill-opacity=%220.05%22/%3E%3Cpolygon points=%221022.1,363.3 1067.7,413.9 1033.6,473.0 966.9,458.8 959.8,391.0%22 stroke=%22%23c428a3%22 stroke-opacity=%220.3%22/%3E%3Cpolygon points=%22579.0,727.1 598.0,760.0 579.0,792.9 541.0,792.9 522.0,760.0 541.0,727.1%22 stroke=%22%23ff9900%22 stroke-opacity=%220.3%22/%3E%3Cpolygon points=%22186.6,1024.9 286.3,1077.9 266.7,1189.1 154.9,1204.8 105.5,1103.3%22 stroke=%22%23ff9900%22 stroke-opacity=%220.3%22 fill=%22%23ff9900%22 fill-opacity=%220.05%22/%3E%3Cpolygon points=%22930.0,1236.0 985.4,1268.0 985.4,1332.0 930.0,1364.0 874.6,1332.0 874.6,1268.0%22 stroke=%22%230e615d%22 stroke-opacity=%220.3%22/%3E%3Cpolygon points=%22635.0,1658.7 664.0,1701.5 632.1,1742.3 583.5,1724.6 585.3,1672.9%22 stroke=%22%23c428a3%22 stroke-opacity=%220.3%22 fill=%22%23c428a3%22 fill-opacity=%220.05%22/%3E%3Cpolygon points=%221124.0,1873.8 1168.0,1950.0 1124.0,2026.2 1036.0,2026.2 992.0,1950.0 1036.0,1873.8%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.3%22/%3E%3Cpolygon points=%22330.0,2108.0 375.0,2134.0 375.0,2186.0 330.0,2212.0 285.0,2186.0 285.0,2134.0%22 stroke=%22%23c428a3%22 stroke-opacity=%220.3%22/%3E%3Cpolygon points=%22760.0,210.0 788.5,230.7 777.6,264.3 742.4,264.3 731.5,230.7%22 stroke=%22%230e615d%22 stroke-opacity=%220.3%22/%3E%3Cpath d=%22M-20 520 L420 300%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.24%22/%3E%3Cpath d=%22M820 980 L1220 1180%22 stroke=%22%23ff9900%22 stroke-opacity=%220.24%22/%3E%3Cpath d=%22M-20 1560 L360 1800%22 stroke=%22%23c428a3%22 stroke-opacity=%220.24%22/%3E%3Cpath d=%22M700 2300 L1220 2080%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.24%22/%3E%3C/svg%3E");
+  }
+  [data-theme="dark"]{
+    --fade:linear-gradient(180deg,#1b1a19 0%,#152321 9%,#122622 20%,#241d16 32%,#2b1f14 43%,#27171f 55%,#221628 66%,#132422 78%,#241c15 89%,#1b1a19 100%);
+    --candy:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%222400%22 viewBox=%220 0 1200 2400%22 fill=%22none%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%22140.0,106.0 204.1,143.0 204.1,217.0 140.0,254.0 75.9,217.0 75.9,143.0%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.26%22 fill=%22%2377cbbd%22 fill-opacity=%220.05%22/%3E%3Cpolygon points=%221022.1,363.3 1067.7,413.9 1033.6,473.0 966.9,458.8 959.8,391.0%22 stroke=%22%23c428a3%22 stroke-opacity=%220.26%22/%3E%3Cpolygon points=%22579.0,727.1 598.0,760.0 579.0,792.9 541.0,792.9 522.0,760.0 541.0,727.1%22 stroke=%22%23ff9900%22 stroke-opacity=%220.26%22/%3E%3Cpolygon points=%22186.6,1024.9 286.3,1077.9 266.7,1189.1 154.9,1204.8 105.5,1103.3%22 stroke=%22%23ff9900%22 stroke-opacity=%220.26%22 fill=%22%23ff9900%22 fill-opacity=%220.05%22/%3E%3Cpolygon points=%22930.0,1236.0 985.4,1268.0 985.4,1332.0 930.0,1364.0 874.6,1332.0 874.6,1268.0%22 stroke=%22%230e615d%22 stroke-opacity=%220.26%22/%3E%3Cpolygon points=%22635.0,1658.7 664.0,1701.5 632.1,1742.3 583.5,1724.6 585.3,1672.9%22 stroke=%22%23c428a3%22 stroke-opacity=%220.26%22 fill=%22%23c428a3%22 fill-opacity=%220.05%22/%3E%3Cpolygon points=%221124.0,1873.8 1168.0,1950.0 1124.0,2026.2 1036.0,2026.2 992.0,1950.0 1036.0,1873.8%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.26%22/%3E%3Cpolygon points=%22330.0,2108.0 375.0,2134.0 375.0,2186.0 330.0,2212.0 285.0,2186.0 285.0,2134.0%22 stroke=%22%23c428a3%22 stroke-opacity=%220.26%22/%3E%3Cpolygon points=%22760.0,210.0 788.5,230.7 777.6,264.3 742.4,264.3 731.5,230.7%22 stroke=%22%230e615d%22 stroke-opacity=%220.26%22/%3E%3Cpath d=%22M-20 520 L420 300%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.21%22/%3E%3Cpath d=%22M820 980 L1220 1180%22 stroke=%22%23ff9900%22 stroke-opacity=%220.21%22/%3E%3Cpath d=%22M-20 1560 L360 1800%22 stroke=%22%23c428a3%22 stroke-opacity=%220.21%22/%3E%3Cpath d=%22M700 2300 L1220 2080%22 stroke=%22%2377cbbd%22 stroke-opacity=%220.21%22/%3E%3C/svg%3E");
   }
   html{background:var(--base)}
   body{background:transparent;color:var(--ink)}
-  .wash{position:fixed;left:0;top:0;width:100%;height:300vh;z-index:-1;pointer-events:none;
-    transform:translate3d(0,calc(var(--p,0) * -200vh),0);will-change:transform;
-    background:
-      radial-gradient(42vmax 34vmax at 12% 8%,var(--w-orange),transparent 70%),
-      radial-gradient(46vmax 36vmax at 92% 26%,var(--w-tooth),transparent 70%),
-      radial-gradient(40vmax 34vmax at 6% 48%,var(--w-berry),transparent 70%),
-      radial-gradient(44vmax 36vmax at 88% 64%,var(--w-orange),transparent 70%),
-      radial-gradient(48vmax 38vmax at 18% 82%,var(--w-tooth2),transparent 70%),
-      radial-gradient(42vmax 34vmax at 82% 96%,var(--w-berry),transparent 70%)}
+  main{background:var(--candy) center top/1200px auto repeat-y,var(--fade)}
   .band.alt,.band.night{background:none}
   .toc a,figure.q .resp{background:var(--card)}
   figure.chain,.elev figure.ev{background:var(--diagram)}
@@ -315,7 +317,8 @@
 
   @media print{
     html,body{background:#fff!important}
-    .wash,.theme-btn{display:none!important}
+    .theme-btn{display:none!important}
+    main{background:none!important}
     .topbar,.postlinks{display:none!important}
     #progress,.toc{display:none!important}
     .band{padding:28px 0}
@@ -334,7 +337,6 @@
 </style>
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
 <header class="topbar">
   <a class="topbar-home" href="/" aria-label="Electric Air Shipping — home">
     <img src="../../assets/logo-berry-white.svg" alt="Electric Air Shipping">
@@ -845,10 +847,8 @@
 {const b=document.getElementById('progress');if(b){const u=()=>{const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?h.scrollTop/m*100:0)+'%';};addEventListener('scroll',u,{passive:true});u();}}
 </script>
 <script>
-/* Scroll drift for the colour wash, and the light/dark switch. */
-{const root=document.documentElement;let q=false;
- const set=()=>{q=false;const m=root.scrollHeight-root.clientHeight;root.style.setProperty('--p',(m>0?Math.min(1,Math.max(0,root.scrollTop/m)):0).toFixed(4));};
- addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(set);}},{passive:true});addEventListener('resize',set);set();
+/* Light/dark switch. */
+{const root=document.documentElement;
  const btn=document.querySelector('.theme-btn');
  const label=()=>btn.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode');
  if(btn){label();btn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
