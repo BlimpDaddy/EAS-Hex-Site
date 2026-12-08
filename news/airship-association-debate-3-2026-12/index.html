@@ -264,10 +264,11 @@
      Palette: EAS-PALETTE.md (berry #c428a3, orange #ff9900, toothpaste
      #77cbbd/#9feacc/#0e615d, charcoal #474747). */
   :root,[data-theme="light"]{
-    --base:#fffaf6; --card:#ffffff; --ink:#1b1b1f; --muted:#5f5a57; --line:#ece2da;
+    --base:#fffbf7; --card:#ffffff; --ink:#1b1b1f; --muted:#5f5a57; --line:#ece2da;
     --tint:rgba(255,255,255,.62); --berry-soft:#fbeee6; --track:#efe9e4; --bar:#bdb6b0;
     --diagram:#ffffff;
-    --w-orange:rgba(255,153,0,.16); --w-tooth:rgba(119,203,189,.22); --w-berry:rgba(196,40,163,.09); --w-tooth2:rgba(159,234,204,.20);
+    --w-orange:rgba(255,153,0,.11); --w-tooth:rgba(119,203,189,.24); --w-berry:rgba(159,234,204,.16); --w-tooth2:rgba(186,255,230,.34);
+    --tooth:#77cbbd; --tooth-dk:#0e615d; --tooth-soft:#e9f6f2;
   }
   [data-theme="dark"]{
     --base:#1b1a19; --card:#252321; --ink:#ece7e2; --muted:#a8a09a; --line:#38332f;
@@ -312,6 +313,22 @@
   .theme-btn .i-sun{display:none}
   [data-theme="dark"] .theme-btn .i-sun{display:block}
   [data-theme="dark"] .theme-btn .i-moon{display:none}
+
+  /* ===== LIGHT MODE: TOOTHPASTE (2026-12-08) =====
+     Less pink: the fills, chapter numbers and panellist quote rules move to
+     EAS toothpaste (EAS-PALETTE.md: #77cbbd / #9feacc / #baffe6, dark
+     #0e615d). Berry stays where it highlights: links, the Sunship (bar,
+     diagrams, slot machine), Toby's label, the benefit flow. Dark mode is
+     unchanged. */
+  :root:not([data-theme="dark"]){--berry-soft:var(--tooth-soft)}
+  :root:not([data-theme="dark"]) h2 .num,
+  :root:not([data-theme="dark"]) .toc a span{background:var(--tooth-dk);box-shadow:0 6px 16px -6px rgba(14,97,93,.55)}
+  :root:not([data-theme="dark"]) .toc a:hover{border-color:var(--tooth)}
+  :root:not([data-theme="dark"]) figure.q{border-left-color:var(--tooth)}
+  :root:not([data-theme="dark"]) a.ts,
+  :root:not([data-theme="dark"]) figure.q figcaption .ts{color:var(--tooth-dk)}
+  :root:not([data-theme="dark"]) .vol .card.hl{background:#fcf1f9}
+  :root:not([data-theme="dark"]) .standfirst::before{color:var(--tooth)}
 
   @media print{
     html,body{background:#fff!important}
