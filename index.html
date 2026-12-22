@@ -265,6 +265,7 @@
             width: 100%;
             max-width: 78rem;
             margin: 0 auto;
+            text-align: center;
         }
 
         .eyebrow {
@@ -320,6 +321,43 @@
             line-height: 1.5;
             color: #c9c9c9;
             max-width: 26rem;
+            margin-inline: auto;
+            text-wrap: balance;
+        }
+
+        /* Sea on the left, air on the right, and nothing in the middle. */
+        .span {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: clamp(1rem, 2.6vh, 1.8rem);
+        }
+
+        .span img {
+            width: clamp(1.9rem, 2.6vw, 2.5rem);
+            height: auto;
+        }
+
+        .span span {
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(to right,
+                    #fff 0%,
+                    rgba(255, 255, 255, 0) 40%,
+                    rgba(255, 153, 0, 0) 60%,
+                    var(--orange) 100%);
+        }
+
+        /* The line does the job of the three grey rules when the tiles sit
+           side by side; stacked on a phone, they keep their rules. */
+        @media (min-width: 761px) {
+            .span + .tiles {
+                margin-top: 0.4rem;
+            }
+
+            .span + .tiles li {
+                border-top: 0;
+            }
         }
 
         @media (max-width: 760px) {
@@ -617,6 +655,13 @@
                 <div class="half-inner">
                     <p class="eyebrow">The problem</p>
                     <h2>International shipping is locked in.</h2>
+                    <!-- Boat to plane, from the pitch deck. The line fades out
+                         halfway, over "Too little choice". Decorative. -->
+                    <div class="span" aria-hidden="true">
+                        <img src="./assets/icon-ship.png" alt="" width="160" height="128">
+                        <span></span>
+                        <img src="./assets/icon-plane.png" alt="" width="160" height="143">
+                    </div>
                     <ol class="tiles">
                         <li>
                             <span class="num">1</span>
