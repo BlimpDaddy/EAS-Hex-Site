@@ -268,9 +268,13 @@
             text-align: center;
         }
 
-        .eyebrow {
-            font-size: 0.78rem;
-            letter-spacing: 0.22em;
+        /* The subtitle's two halves wear the same small orange label style. */
+        .eyebrow,
+        .half .split {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
             color: var(--orange);
         }
@@ -379,6 +383,11 @@
             text-align: right;
         }
 
+        /* Letter-spacing trails the last letter; pull it back to the edge. */
+        .split-r > span {
+            margin-right: -0.2em;
+        }
+
         .split-l::after,
         .split-r::before {
             content: "";
@@ -402,12 +411,22 @@
 
             .split-l > span,
             .split-r > span {
-                max-width: 4.6em;
+                max-width: 8em;
             }
         }
 
         /* No room left for the lines here. */
         @media (max-width: 420px) {
+            .eyebrow,
+            .half .split {
+                font-size: 0.88rem;
+                letter-spacing: 0.14em;
+            }
+
+            .split-r > span {
+                margin-right: -0.14em;
+            }
+
             .split-l::after,
             .split-r::before {
                 display: none;
