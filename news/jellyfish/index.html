@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jellyfish — Electric Air Shipping</title>
+    <meta name="description"
+        content="Jellyfish &ndash; a monthly update from Electric Air Shipping.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Electric Air Shipping">
+    <meta property="og:title" content="Jellyfish — a monthly update from Electric Air Shipping">
+    <meta property="og:description"
+        content="Jellyfish &ndash; a monthly update from Electric Air Shipping.">
+    <meta property="og:url" content="https://electricairshipping.com/news/jellyfish/">
+    <meta property="og:image" content="https://electricairshipping.com/news/jellyfish/004/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://electricairshipping.com/news/jellyfish/004/cover.jpg">
+    <link rel="shortcut icon" href="../../assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../_shared.css?v=3">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="topbar-home" href="/" aria-label="Electric Air Shipping — home">
+            <img src="../../assets/logo-berry-white.svg" alt="Electric Air Shipping">
+        </a>
+        <nav class="topbar-nav">
+            <a href="mailto:contact@electricairshipping.com" data-track="contact">CONTACT</a>
+            <a href="#" data-nl-open data-track="receive">RECEIVE</a>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        <!-- ==================================================================
+             ADDING A JELLYFISH ISSUE
+
+             This list is the ONE place an issue is added. The home page strip
+             reads its newest card from here, and Newsletter/send-issue.py
+             reads the email's words from here.
+
+             It is a RAIL: a row that scrolls sideways. A hundred issues
+             therefore cost the same page height as one.
+
+             ORDER IS NEWEST FIRST, LEFT TO RIGHT. The newest issue is the
+             FIRST <li> in the markup and the oldest is the last. Nothing
+             sorts this for you - it is markup order.
+
+             So paste the new <li> at the TOP of the rail and fill in the
+             number, month, summary and PDF name. The arrows look after
+             themselves. Then point og:image and twitter:image, above, at the
+             new cover.
+
+             The issue also needs its own page: copy the previous issue's
+             folder (NNN/index.html), then swap the number, month and PDF
+             name, and paste in the page images block that
+             Newsletter/issue-pages.py prints. Keep its "All issues" back link.
+             Covers stay in their own issue folder. Cards crop them square.
+        =================================================================== -->
+
+        <section class="strand">
+            <div class="strand-head">
+                <h1 class="kicker">Jellyfish &middot; the monthly update</h1>
+            </div>
+            <hr class="rule">
+
+            <ul class="rail" tabindex="0" aria-label="Jellyfish issues, newest first">
+                <li>
+                    <article class="entry">
+                        <a href="./004/"><img src="./004/cover.jpg"
+                                alt="Jellyfish No. 004 cover"></a>
+                        <h3><a href="./004/">Jellyfish No. 004</a></h3>
+                        <p class="date">November 2026</p>
+                        <p>Presenting at St Michael's and to Engineers Australia and SENG, Blimpy Tap
+                            goes online, explainer 4 &ndash; the gömböc, and the Airlander Freighter
+                            comparison.</p>
+                        <a class="btn" href="./004/">Read it</a>
+                        <a class="btn" href="./004/jellyfish-004.pdf">Download PDF</a>
+                    </article>
+                </li>
+                <li>
+                    <article class="entry">
+                        <a href="./003/"><img src="./003/cover.jpg"
+                                alt="Jellyfish No. 003 cover"></a>
+                        <h3><a href="./003/">Jellyfish No. 003</a></h3>
+                        <p class="date">October 2026</p>
+                        <p>Presenting to the Royal Aeronautical Society, our ARENA Launchpad
+                            application, staying in the office, and explainer 3 &ndash; the
+                            square-cube law.</p>
+                        <a class="btn" href="./003/">Read it</a>
+                        <a class="btn" href="./003/jellyfish-003.pdf">Download PDF</a>
+                    </article>
+                </li>
+                <li>
+                    <article class="entry">
+                        <a href="./002/"><img src="./002/cover.jpg"
+                                alt="Jellyfish No. 002 cover"></a>
+                        <h3><a href="./002/">Jellyfish No. 002</a></h3>
+                        <p class="date">September 2026</p>
+                        <p>Upcoming presentations for the RAeS and SENG, international IP, moving out
+                            of the office, and explainer 2 &ndash; Shape and VS/VE.</p>
+                        <a class="btn" href="./002/">Read it</a>
+                        <a class="btn" href="./002/jellyfish-002.pdf">Download PDF</a>
+                    </article>
+                </li>
+                <li>
+                    <article class="entry">
+                        <a href="./001/"><img src="./001/cover.jpg"
+                                alt="Jellyfish No. 001 cover"></a>
+                        <h3><a href="./001/">Jellyfish No. 001</a></h3>
+                        <p class="date">August 2026</p>
+                        <p>The Stone &amp; Chalk interview, Adelaide Climate Action Week, the trade
+                            mark for The Sunship, six weeks in an AI accelerator, and the first of
+                            twelve short explainers: why anything floats.</p>
+                        <a class="btn" href="./001/">Read it</a>
+                        <a class="btn" href="./001/jellyfish-001.pdf">Download PDF</a>
+                    </article>
+                </li>
+            </ul>
+
+            <!-- Outside the rail on purpose: it must not slide away with the
+                 cards. It asks for Jellyfish, so it lives on this page. -->
+            <a class="signup" href="#" data-nl-open data-track="receive-news">Get Jellyfish by email.</a>
+        </section>
+
+    </main>
+
+    <script src="../rail.js?v=2" defer></script>
+    <script src="../../assets/newsletter.js" defer></script>
+    <script src="../../assets/menu.js" defer></script>
+</body>
+
+</html>

@@ -14,6 +14,7 @@
 
     var SECTIONS = [
         { label: 'NEWS', href: '/news/', track: 'news' },
+        { label: 'JELLYFISH', href: '/news/jellyfish/', track: 'jellyfish' },
         { label: 'KNOWLEDGE BASE', href: '/knowledgebase/', track: 'kb' },
         { label: 'BLIMPY TAP', href: 'https://blimpytap.electricairshipping.com/', track: 'blimpytap' }
     ];

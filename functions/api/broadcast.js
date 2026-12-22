@@ -3,7 +3,7 @@
  *
  * Emails a published Jellyfish issue to everyone on the list. Run it AFTER
  * the issue is live on the site, with Newsletter/send-issue.py (which reads
- * the issue's card from news/index.html, so the email says exactly what the
+ * the issue's card from news/jellyfish/index.html, so the email says exactly what the
  * card says and no new words get written).
  *
  *   Authorization: Bearer BROADCAST_KEY

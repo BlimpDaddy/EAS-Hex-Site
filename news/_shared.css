@@ -23,13 +23,19 @@ a:hover,a:focus-visible{ color:var(--orange); }
 h1{ font-weight:500; font-size:clamp(2.2rem,6vw,3.4rem); line-height:1.02;
   letter-spacing:-.03em; margin:0 0 1rem; }
 .rule{ border:0; border-top:1px solid #2a2a2a; margin:3rem 0; }
-/* A strand is one list on the index: Jellyfish issues, or everything else.
-   They are deliberately identical, so a third strand needs markup only. */
+/* A strand is one list: Jellyfish issues on their page, everything else on
+   the news page. They are deliberately identical, so another strand needs
+   markup only. */
 .strand{ margin-top:2.5rem; }
+.wrap > .strand:first-child{ margin-top:0; }
 
 /* Heading line. */
-.strand-head{ display:flex; align-items:center; justify-content:space-between;
+.strand-head{ display:flex; align-items:baseline; justify-content:space-between;
   gap:1rem; }
+/* The small link at the right of a heading line, as "All news" is on the
+   home page. */
+.more{ font-family:Genos, system-ui, sans-serif; text-transform:uppercase;
+  letter-spacing:.16em; font-size:.95rem; margin:0 0 .5rem; text-decoration:none; }
 
 /* ---------------------------------------------------------------- rails */
 /* A strand scrolls SIDEWAYS instead of growing downwards, so a hundred
@@ -109,8 +115,8 @@ h1{ font-weight:500; font-size:clamp(2.2rem,6vw,3.4rem); line-height:1.02;
 
 /* Subscribe block. Deliberately AFTER the issues, not before them: someone who
    has just read something is a far better ask than someone who has not. Sits
-   inside the Jellyfish strand rather than at the foot of the page, because it
-   asks for Jellyfish specifically, not for the page.
+   under the issues on the Jellyfish page, because it asks for Jellyfish
+   specifically.
 
    The box IS the button. It used to be a heading with a button under it that
    said the same thing twice, so the heading became the label and the <aside>

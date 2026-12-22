@@ -60,8 +60,9 @@ working assumption. None are measured.
   every slide's full text is in the page as accessible HTML
 - [Knowledge Base](https://electricairshipping.com/knowledgebase/): the
   six-point hub linking every public document
-- [News](https://electricairshipping.com/news/): announcements, press, and Jellyfish —
-  the monthly update on what EAS actually did, plus one physics explainer per issue
+- [News](https://electricairshipping.com/news/): announcements and press
+- [Jellyfish](https://electricairshipping.com/news/jellyfish/): the monthly update
+  on what EAS actually did, plus one physics explainer per issue
 - [Fleet Calculator](https://calc.electricairshipping.com/): interactive —
   compare hull shapes by volume efficiency, size a Sunship, model fleet-scale
   work and emissions. Any 3D shape can be uploaded and measured.

@@ -23,8 +23,9 @@ const EVENTS = new Set([
     'kb',           // Knowledge Base: hero button or menu
     'contact',      // CONTACT in the top bar
     'receive',      // RECEIVE: top bar, or the homepage Jellyfish box
-    'receive-news', // the Jellyfish box on the news page
+    'receive-news', // the Jellyfish box on the Jellyfish page (on the news page until 2026-12)
     'news',         // NEWS in the menu, or All news on the homepage
+    'jellyfish',    // JELLYFISH in the menu, or the link on the news page
     'gate_ask',     // point 5: ASK NICELY submitted
     'gate_unlock',  // retired 2026-10-13 with the password; kept so old pages don't 400
 ]);
