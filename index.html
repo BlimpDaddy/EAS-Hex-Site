@@ -268,8 +268,9 @@
             text-align: center;
         }
 
-        /* The subtitle's two halves wear the same small orange label style. */
+        /* Both headings wear the same small orange label style. */
         .eyebrow,
+        .half .label,
         .half .split {
             font-size: 0.95rem;
             font-weight: 600;
@@ -418,6 +419,7 @@
         /* No room left for the lines here. */
         @media (max-width: 420px) {
             .eyebrow,
+            .half .label,
             .half .split {
                 font-size: 0.88rem;
                 letter-spacing: 0.14em;
@@ -743,7 +745,7 @@
             <div class="half half-problem">
                 <div class="half-inner">
                     <p class="eyebrow">The problem</p>
-                    <h2>International shipping is locked in.</h2>
+                    <h2 class="label">International shipping is locked in.</h2>
                     <!-- Boat to plane, from the pitch deck. The line fades out
                          halfway, over "Too little choice". Decorative. -->
                     <div class="span" aria-hidden="true">
@@ -755,7 +757,7 @@
                         <li>
                             <span class="num">1</span>
                             <h3>Too slow, or too&nbsp;expensive</h3>
-                            <p>Maritime shipping can take months. Air freight costs much more
+                            <p>Maritime shipping can take months. Air freight costs much more,
                                 with size limits and chargeable-weight penalties.</p>
                         </li>
                         <li>
