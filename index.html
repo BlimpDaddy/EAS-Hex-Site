@@ -348,6 +348,76 @@
                     var(--orange) 100%);
         }
 
+        /* The same line again, broken by the heading's two halves at the ends
+           and the Sunship in the middle. Equal side columns keep it centred
+           under the gap above. */
+        .half .split {
+            margin-top: 0.9rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .split img {
+            width: clamp(4rem, 6.5vw, 5.6rem);
+            height: auto;
+        }
+
+        .split-l,
+        .split-r {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .split-l {
+            text-align: left;
+        }
+
+        .split-r {
+            text-align: right;
+        }
+
+        .split-l::after,
+        .split-r::before {
+            content: "";
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+        }
+
+        .split-r::before {
+            background: linear-gradient(to right, rgba(255, 153, 0, 0), var(--orange));
+        }
+
+        /* On a phone each half takes two lines, so there is still a left, a
+           middle and a right. */
+        @media (max-width: 760px) {
+            .split,
+            .split-l,
+            .split-r {
+                gap: 0.6rem;
+            }
+
+            .split-l > span,
+            .split-r > span {
+                max-width: 4.6em;
+            }
+        }
+
+        /* No room left for the lines here. */
+        @media (max-width: 420px) {
+            .split-l::after,
+            .split-r::before {
+                display: none;
+            }
+
+            .split-r {
+                justify-content: flex-end;
+            }
+        }
+
         /* The line does the job of the three grey rules when the tiles sit
            side by side; stacked on a phone, they keep their rules. */
         @media (min-width: 761px) {
@@ -689,7 +759,12 @@
                 <div class="half-bg" aria-hidden="true"></div>
                 <div class="half-inner">
                     <p class="eyebrow">The Sunship</p>
-                    <h2>A new choice, over the ocean.</h2>
+                    <!-- The Sunship, side view, in the gap the line above leaves. -->
+                    <h2 class="split">
+                        <span class="split-l"><span>A new choice,</span></span>
+                        <img src="./assets/icon-sunship.svg" alt="" width="434" height="344">
+                        <span class="split-r"><span>over the ocean.</span></span>
+                    </h2>
                     <ol class="tiles">
                         <li>
                             <span class="num">1</span>
